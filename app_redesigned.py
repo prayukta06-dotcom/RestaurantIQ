@@ -2,338 +2,608 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from pathlib import Path
 
-# =========================================================
-# RESTAURANTIQ — PRESENTATION REDESIGN
-# The existing data-loading, mapping, filtering, KPI and
-# analytical calculations are retained; styling is refreshed.
-# =========================================================
-st.set_page_config(page_title="RestaurantIQ | Sales Intelligence", page_icon="🍽️", layout="wide", initial_sidebar_state="expanded")
+# ============================================================
+# RESTAURANTIQ — PREMIUM NAVY EDITION
+# Separate entry point. Original app.py and analysis modules
+# are intentionally left untouched.
+# ============================================================
 
-# Professional midnight / indigo / cyan visual system
-st.markdown(r"""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root{--bg:#080E1D;--surface:#101A30;--surface2:#14213B;--line:#263653;--text:#F3F6FC;--muted:#A7B4CA;--cyan:#39D7E8;--blue:#668BFF;--violet:#9277F5;--filter:#E9EEFA;--filtertext:#182640;}
-html,body,[class*="css"]{font-family:'DM Sans',sans-serif;}
-.stApp{background:radial-gradient(ellipse at 80% -10%,rgba(73,91,173,.19),transparent 35%),var(--bg);color:var(--text);}
-[data-testid="stHeader"]{background:rgba(8,14,29,.88);}
-.block-container{padding-top:1.55rem;padding-bottom:3rem;max-width:1500px;}
-h1,h2,h3{font-family:'Manrope',sans-serif!important;letter-spacing:-.035em!important;color:#F4F7FF!important;}
-h1{font-size:2.15rem!important;font-weight:800!important;}
-h2{font-size:1.35rem!important;font-weight:750!important;}
-h3{font-size:1.05rem!important;font-weight:700!important;}
-p,.stMarkdown{color:#C4CEE0;}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#EAF0FC 0%,#DDE6F7 100%);border-right:1px solid #C8D4E9;}
-[data-testid="stSidebar"] *{color:var(--filtertext)!important;}
-[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:#14233E!important;}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"]{color:#52627D!important;}
-[data-testid="stSidebar"] label{font-weight:700!important;color:#253957!important;}
-[data-testid="stSidebar"] [data-baseweb="select"]>div,[data-testid="stSidebar"] [data-baseweb="input"]>div,[data-testid="stSidebar"] [data-testid="stDateInput"] input{background:#F8FAFF!important;border:1px solid #AABBD8!important;border-radius:10px!important;color:#172B45!important;}
-[data-testid="stSidebar"] [data-baseweb="tag"]{background:#D4E0F6!important;border:1px solid #B4C6E8!important;border-radius:7px!important;}
-[data-testid="stSidebar"] [data-baseweb="tag"] span{color:#1B3154!important;}
-[data-testid="stSidebar"] button{border-radius:9px!important;}
-[data-testid="stMetric"]{background:linear-gradient(145deg,#14213A,#101A2E)!important;border:1px solid #2A3B5D!important;border-radius:16px!important;padding:19px 20px!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;min-height:118px;}
-[data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:#668BFF!important;box-shadow:0 12px 28px rgba(56,119,230,.15)!important;}
-[data-testid="stMetricLabel"]{color:#AAB9D1!important;font-weight:600!important;font-size:.84rem!important;}
-[data-testid="stMetricValue"]{color:#F7FAFF!important;font-family:'Manrope',sans-serif!important;font-weight:800!important;}
-[data-testid="stMetricDelta"]{font-size:.78rem!important;}
-[data-testid="stVerticalBlockBorderWrapper"]{border-color:#293A59!important;border-radius:16px!important;}
-[data-testid="stPlotlyChart"]{background:linear-gradient(145deg,rgba(18,29,51,.88),rgba(13,23,42,.88));border:1px solid #263653;border-radius:16px;padding:8px 8px 2px;transition:border-color .2s ease,transform .2s ease;}
-[data-testid="stPlotlyChart"]:hover{border-color:#526DA7;transform:translateY(-1px);}
-.stButton>button{background:linear-gradient(110deg,#536FE3,#8069E8)!important;color:white!important;border:0!important;border-radius:10px!important;font-weight:700!important;padding:.55rem 1rem!important;transition:filter .2s ease,transform .2s ease!important;}
-.stButton>button:hover{filter:brightness(1.12);transform:translateY(-1px);}
-[data-testid="stDataFrame"]{border:1px solid #293A59;border-radius:13px;overflow:hidden;}
-hr{border-color:#263653!important;margin:1.5rem 0!important;}
-[data-testid="stAlert"]{border-radius:12px!important;}
-footer{visibility:hidden;}
-</style>
-""", unsafe_allow_html=True)
+st.set_page_config(
+    page_title="RestaurantIQ | Sales Intelligence",
+    page_icon="RI",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
-# ------------------------- DATA LOADING -------------------------
-st.sidebar.title("RestaurantIQ")
-st.sidebar.caption("SALES INTELLIGENCE · DATA WORKSPACE")
-uploaded_file = st.sidebar.file_uploader("Upload restaurant data", type=["csv", "xlsx", "xls"])
+# ---------- Visual system ----------
+BG = "#0A1020"
+SIDEBAR = "#0D1729"
+PANEL = "#111E33"
+PANEL_ALT = "#14243B"
+BORDER = "rgba(148, 163, 184, 0.16)"
+TEXT = "#E8EEF8"
+MUTED = "#91A2BA"
+BLUE = "#4F8CFF"
+CYAN = "#31D6E8"
+PURPLE = "#9B8CFF"
+GREEN = "#34D399"
+AMBER = "#FBBF24"
+RED = "#FB7185"
+GRID = "rgba(148, 163, 184, 0.13)"
+PALETTE = [BLUE, CYAN, PURPLE, "#38BDF8", "#A78BFA", GREEN, AMBER, "#F472B6"]
 
-def load_data():
-    if uploaded_file is not None:
-        if uploaded_file.name.lower().endswith(".csv"):
-            data = pd.read_csv(uploaded_file)
-        else:
-            data = pd.read_excel(uploaded_file)
-    else:
-        data = pd.read_csv("ai_analysis_results.csv")
-    if "Date" in data.columns:
-        data["Date"] = pd.to_datetime(data["Date"], errors="coerce")
-    for col in ["Price", "Quantity", "Revenue", "Profit", "Profit Margin"]:
-        if col in data.columns:
-            data[col] = pd.to_numeric(data[col], errors="coerce")
-    return data
+st.markdown(
+    f"""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-df = load_data()
+    :root {{
+        color-scheme: dark;
+        --bg: {BG};
+        --panel: {PANEL};
+        --text: {TEXT};
+        --muted: {MUTED};
+        --accent: {BLUE};
+    }}
 
-# ------------------------- FLEXIBLE COLUMN MAPPING -------------------------
-if uploaded_file is not None:
-    st.sidebar.markdown("### Column mapping")
-    available_columns = list(df.columns)
-    def find_column(names):
-        for column in available_columns:
-            clean = str(column).strip().lower()
-            if any(name.lower() == clean for name in names):
-                return column
-        for column in available_columns:
-            clean = str(column).strip().lower()
-            if any(name.lower() in clean for name in names):
-                return column
-        return None
-    def column_selector(label, detected):
-        options = ["— Not available —"] + available_columns
-        return st.sidebar.selectbox(label, options, index=options.index(detected) if detected in options else 0)
-    mapping_specs = {
-        "Date": ["date", "order date", "transaction date", "sale date"],
-        "Product": ["product", "product name", "item", "item name", "dish", "dish name", "menu item"],
-        "Quantity": ["quantity", "qty", "units", "units sold", "quantity sold"],
-        "Price": ["price", "unit price", "selling price", "sale price"],
-        "Revenue": ["revenue", "sales", "total sales", "total revenue", "sales amount"],
-        "Profit": ["profit", "net profit", "gross profit"],
-        "City": ["city", "location", "branch", "outlet"],
-        "Purchase Type": ["purchase type", "order type", "sales channel", "channel"],
-        "Payment Method": ["payment method", "payment type", "payment"],
-        "Manager": ["manager", "manager name", "supervisor"],
-        "Order ID": ["order id", "order_id", "transaction id", "transaction_id", "invoice id", "invoice_id"]
+    html, body, [data-testid="stAppViewContainer"] {{
+        background: radial-gradient(ellipse at 75% -15%, rgba(49, 214, 232, .10), transparent 34%),
+                    radial-gradient(ellipse at 8% 5%, rgba(79, 140, 255, .10), transparent 30%),
+                    {BG};
+        color: {TEXT};
+        font-family: 'DM Sans', sans-serif;
+    }}
+    [data-testid="stHeader"] {{ background: rgba(10,16,32,.88); }}
+    [data-testid="stToolbar"] {{ right: 1rem; }}
+    [data-testid="stSidebar"] {{
+        background: linear-gradient(180deg, #0D1729 0%, #0A1425 100%);
+        border-right: 1px solid {BORDER};
+    }}
+    [data-testid="stSidebar"] > div:first-child {{ padding-top: 1.1rem; }}
+    .block-container {{ padding-top: 1.35rem; padding-bottom: 3rem; max-width: 1600px; }}
+    h1, h2, h3, h4 {{ font-family: 'Manrope', sans-serif !important; color: {TEXT} !important; letter-spacing: -.025em; }}
+    p, label, span, div {{ }}
+    [data-testid="stMarkdownContainer"] p {{ color: {MUTED}; }}
+    [data-testid="stCaptionContainer"] {{ color: {MUTED}; }}
+    hr {{ border-color: {BORDER}; }}
+    [data-testid="stMetric"] {{
+        background: linear-gradient(145deg, rgba(24,42,68,.98), rgba(17,30,51,.98));
+        border: 1px solid {BORDER};
+        border-radius: 17px;
+        padding: 18px 19px;
+        min-height: 126px;
+        box-shadow: 0 10px 28px rgba(0,0,0,.15);
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+        overflow: visible;
+    }}
+    [data-testid="stMetric"]:hover {{
+        transform: translateY(-3px);
+        border-color: rgba(79,140,255,.58);
+        box-shadow: 0 12px 30px rgba(31,111,235,.16);
+    }}
+    [data-testid="stMetricLabel"] p {{ color: {MUTED} !important; font-size: .82rem !important; font-weight: 600 !important; }}
+    [data-testid="stMetricValue"] div {{ color: {TEXT} !important; font-family: 'Manrope',sans-serif; font-size: clamp(1.25rem,2vw,1.8rem) !important; font-weight: 800 !important; }}
+    [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
+    div[data-testid="stPlotlyChart"] {{
+        background: linear-gradient(145deg, rgba(17,30,51,.96), rgba(15,27,46,.96));
+        border: 1px solid {BORDER};
+        border-radius: 17px;
+        padding: 8px 8px 2px 8px;
+        box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    }}
+    div[data-testid="stDataFrame"], div[data-testid="stTable"] {{
+        border: 1px solid {BORDER};
+        border-radius: 14px;
+        overflow: hidden;
+    }}
+    .brand {{
+        display:flex; align-items:center; gap:12px; padding: 7px 0 18px 0;
+    }}
+    .brand-mark {{
+        width:42px;height:42px;border-radius:13px;
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(135deg, rgba(79,140,255,.24), rgba(49,214,232,.15));
+        border:1px solid rgba(79,140,255,.35);
+        box-shadow:0 6px 22px rgba(49,130,246,.15);
+    }}
+    .brand-name {{ color:{TEXT};font:800 1.32rem 'Manrope',sans-serif;letter-spacing:-.04em; }}
+    .brand-sub {{ color:{MUTED};font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-top:1px; }}
+    .eyebrow {{ color:{CYAN};font-size:.70rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px; }}
+    .hero-title {{ color:{TEXT};font:800 clamp(1.8rem,3vw,2.55rem) 'Manrope',sans-serif;letter-spacing:-.055em;line-height:1.1; }}
+    .hero-copy {{ color:{MUTED};font-size:.94rem;margin-top:9px;max-width:720px; }}
+    .section-kicker {{ color:{CYAN};font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin: 5px 0 4px 0; }}
+    .section-title {{ color:{TEXT};font:750 1.35rem 'Manrope',sans-serif;letter-spacing:-.035em;margin:0 0 12px 0; }}
+    .panel-note {{ color:{MUTED};font-size:.82rem;margin-top:-5px;margin-bottom:12px; }}
+    .status-pill {{
+        display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
+        border-radius:999px;border:1px solid rgba(52,211,153,.25);
+        background:rgba(52,211,153,.08);color:#8BE6C2;font-size:.72rem;font-weight:600;
+    }}
+    .status-dot {{ width:7px;height:7px;border-radius:50%;background:{GREEN};box-shadow:0 0 10px {GREEN}; }}
+    .insight-card {{
+        background:linear-gradient(145deg, rgba(20,36,59,.98), rgba(16,29,49,.98));
+        border:1px solid {BORDER};border-radius:15px;padding:16px 18px;margin-bottom:10px;
+    }}
+    .insight-label {{ color:{MUTED};font-size:.73rem;text-transform:uppercase;letter-spacing:.10em;font-weight:700; }}
+    .insight-value {{ color:{TEXT};font:750 1.1rem 'Manrope',sans-serif;margin-top:5px; }}
+    .small-muted {{ color:{MUTED};font-size:.78rem; }}
+    div.stButton > button {{
+        border-radius:10px;border:1px solid rgba(79,140,255,.35);
+        background:rgba(79,140,255,.12);color:{TEXT};font-weight:600;
+    }}
+    div.stButton > button:hover {{ border-color:{CYAN};color:white;background:rgba(49,214,232,.12); }}
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
+        background-color:#14243B !important;border-color:{BORDER} !important;border-radius:10px !important;
+    }}
+    [data-testid="stFileUploader"] section {{
+        background:rgba(20,36,59,.65);border:1px dashed rgba(79,140,255,.4);border-radius:12px;
+    }}
+    [data-testid="stAlert"] {{ border-radius:12px; }}
+    footer {{ visibility:hidden; }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ---------- Helpers ----------
+def svg_icon(name: str, color: str = BLUE, size: int = 22) -> str:
+    paths = {
+        "restaurant": '<path d="M4 3v7a4 4 0 0 0 4 4h1"/><path d="M8 3v18"/><path d="M12 3v7a4 4 0 0 1-4 4"/><path d="M16 3v18"/><path d="M16 8h4"/><path d="M20 3v5"/>',
+        "chart": '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 6-7"/>',
+        "wallet": '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18"/><path d="M16 14h.01"/>',
+        "trend": '<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+        "package": '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/>',
+        "orders": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+        "activity": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+        "pin": '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+        "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>',
+        "brain": '<path d="M12 18V5a3 3 0 0 0-5.8-1A4 4 0 0 0 4 11a4 4 0 0 0 2 7 3 3 0 0 0 6 0Z"/><path d="M12 18V5a3 3 0 0 1 5.8-1A4 4 0 0 1 20 11a4 4 0 0 1-2 7 3 3 0 0 1-6 0Z"/>',
     }
-    rename_map = {}
-    for target, names in mapping_specs.items():
-        selected = column_selector(target, find_column(names))
-        if selected != "— Not available —":
-            rename_map[selected] = target
-    df = df.rename(columns=rename_map)
-    if "Date" in df.columns:
-        df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    for col in ["Price", "Quantity", "Revenue", "Profit", "Profit Margin"]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths.get(name, paths["chart"])}</svg>'
 
-# ------------------------- OPTIONAL STANDARD COLUMNS -------------------------
-if "Profit" not in df.columns: df["Profit"] = 0
-if "Order ID" not in df.columns: df["Order ID"] = range(1, len(df) + 1)
-if "Manager" not in df.columns: df["Manager"] = "Not Available"
-if "Purchase Type" not in df.columns: df["Purchase Type"] = "Not Available"
-if "Payment Method" not in df.columns: df["Payment Method"] = "Not Available"
-if "AI_Anomaly" not in df.columns: df["AI_Anomaly"] = "Normal"
-if "AI_Result" not in df.columns: df["AI_Result"] = "No AI analysis available"
-if "Profit Margin" not in df.columns: df["Profit Margin"] = 0
-for col in ["Revenue", "Quantity"]:
-    if col not in df.columns: df[col] = 0
-for col in ["Product", "City"]:
-    if col not in df.columns: df[col] = "Not Available"
 
-# ------------------------- HEADER -------------------------
-st.markdown("<div style='display:flex;align-items:center;gap:12px;margin-bottom:2px'><div style='width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#35D7E8,#6D7CF2);display:flex;align-items:center;justify-content:center;color:#071426;font-size:22px;font-weight:900'>R</div><div><div style='font-family:Manrope;font-size:12px;letter-spacing:2px;color:#8EA5CA;font-weight:800'>RESTAURANTIQ · BUSINESS INTELLIGENCE</div><div style='font-family:Manrope;font-size:30px;font-weight:800;color:#F4F7FF;line-height:1.2'>Restaurant Sales Overview</div></div></div>", unsafe_allow_html=True)
-st.markdown("Monitor revenue, profitability, product performance and operational patterns from one workspace.")
-st.divider()
+def section_heading(icon: str, title: str, subtitle: str = ""):
+    st.markdown(
+        f'<div style="display:flex;align-items:center;gap:10px;margin:8px 0 5px 0;">'
+        f'{svg_icon(icon, CYAN, 25)}<div class="section-title">{title}</div></div>',
+        unsafe_allow_html=True,
+    )
+    if subtitle:
+        st.markdown(f'<div class="panel-note">{subtitle}</div>', unsafe_allow_html=True)
 
-# ------------------------- SIDEBAR FILTERS -------------------------
-st.sidebar.markdown("### Refine dashboard")
-st.sidebar.caption("Selections update all metrics and visualisations.")
-def multi_filter(label, column):
-    options = sorted(df[column].dropna().astype(str).unique().tolist())
-    return st.sidebar.multiselect(label, options, default=options)
-selected_products = multi_filter("Products", "Product")
-selected_cities = multi_filter("Cities", "City")
-selected_purchase_types = multi_filter("Purchase type", "Purchase Type")
-selected_payment_methods = multi_filter("Payment method", "Payment Method")
-if "Date" in df.columns and df["Date"].notna().any():
-    min_date, max_date = df["Date"].min().date(), df["Date"].max().date()
-    selected_dates = st.sidebar.date_input("Date range", value=(min_date, max_date), min_value=min_date, max_value=max_date)
-else:
-    selected_dates = ()
-if st.sidebar.button("Reset filters", use_container_width=True):
-    st.rerun()
 
-# ------------------------- APPLY FILTERS (original logic) -------------------------
-filtered_df = df.copy()
-if selected_products:
-    filtered_df = filtered_df[filtered_df["Product"].astype(str).isin(selected_products)]
-if selected_cities:
-    filtered_df = filtered_df[filtered_df["City"].astype(str).isin(selected_cities)]
-if selected_purchase_types:
-    filtered_df = filtered_df[filtered_df["Purchase Type"].astype(str).isin(selected_purchase_types)]
-if selected_payment_methods:
-    filtered_df = filtered_df[filtered_df["Payment Method"].astype(str).isin(selected_payment_methods)]
-if "Date" in df.columns and len(selected_dates) == 2:
-    start_date, end_date = pd.Timestamp(selected_dates[0]), pd.Timestamp(selected_dates[1])
-    filtered_df = filtered_df[(filtered_df["Date"] >= start_date) & (filtered_df["Date"] < end_date + pd.Timedelta(days=1))].copy()
+def money(value):
+    try:
+        return f"₹{float(value):,.0f}"
+    except (TypeError, ValueError):
+        return "₹0"
 
-# ------------------------- KPI CALCULATIONS (unchanged formulas) -------------------------
-total_revenue = filtered_df["Revenue"].sum()
-total_profit = filtered_df["Profit"].sum()
-total_quantity = filtered_df["Quantity"].sum()
-total_orders = filtered_df["Order ID"].nunique()
-total_anomalies = filtered_df["AI_Anomaly"].astype(str).str.lower().ne("normal").sum()
 
-st.markdown("### Performance snapshot")
-k1,k2,k3,k4,k5 = st.columns(5)
-with k1: st.metric("Total revenue", f"₹{total_revenue:,.0f}")
-with k2: st.metric("Total profit", f"₹{total_profit:,.0f}")
-with k3: st.metric("Items sold", f"{total_quantity:,.0f}")
-with k4: st.metric("Total orders", f"{total_orders:,}")
-with k5: st.metric("Anomalies", f"{total_anomalies:,}")
-
-# ------------------------- PLOTLY PROFESSIONAL THEME -------------------------
-PALETTE = ["#39D7E8", "#668BFF", "#9277F5", "#42B7A8", "#E6B85C", "#E27BA8", "#8DA5C8"]
-def polish(fig, height=370):
-    fig.update_layout(template="plotly_dark", height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="DM Sans, sans-serif", color="#C7D2E5", size=12), title=dict(font=dict(family="Manrope",size=15,color="#F2F6FF"),x=0.02,xanchor="left"),
-        margin=dict(l=22,r=20,t=58,b=38), legend=dict(bgcolor="rgba(0,0,0,0)",font=dict(color="#C7D2E5")),
-        hoverlabel=dict(bgcolor="#172640",bordercolor="#668BFF",font=dict(color="#FFFFFF",family="DM Sans")))
-    fig.update_xaxes(gridcolor="rgba(133,157,195,.12)",zerolinecolor="rgba(133,157,195,.15)",linecolor="rgba(133,157,195,.2)")
-    fig.update_yaxes(gridcolor="rgba(133,157,195,.12)",zerolinecolor="rgba(133,157,195,.15)",linecolor="rgba(133,157,195,.2)")
+def chart_layout(fig, height=350, show_legend=True):
+    fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="DM Sans, sans-serif", color=TEXT, size=12),
+        title=dict(font=dict(family="Manrope, sans-serif", size=15, color=TEXT), x=0.02, xanchor="left"),
+        margin=dict(l=18, r=18, t=58, b=35),
+        height=height,
+        showlegend=show_legend,
+        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=MUTED)),
+        hoverlabel=dict(bgcolor="#172943", bordercolor=BLUE, font=dict(color=TEXT, family="DM Sans")),
+        hovermode="x unified",
+        xaxis=dict(showgrid=False, zeroline=False, linecolor=GRID, tickfont=dict(color=MUTED)),
+        yaxis=dict(showgrid=True, gridcolor=GRID, zeroline=False, linecolor=GRID, tickfont=dict(color=MUTED)),
+        transition=dict(duration=350, easing="cubic-in-out"),
+    )
     return fig
 
-def show_chart(fig, height=370):
-    st.plotly_chart(polish(fig,height), use_container_width=True, config={"displayModeBar": True, "displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
 
-# Revenue trend
-st.markdown("### Revenue trend")
-if "Date" in filtered_df.columns and not filtered_df.empty:
-    daily_revenue = filtered_df.groupby("Date", dropna=True)["Revenue"].sum().reset_index()
-    fig = px.line(daily_revenue,x="Date",y="Revenue",markers=True,title="Daily revenue over time")
-    fig.update_traces(line=dict(color="#39D7E8",width=3),marker=dict(size=7,color="#39D7E8",line=dict(color="#DDFBFF",width=1.5)),hovertemplate="Date: %{x|%d %b %Y}<br>Revenue: ₹%{y:,.2f}<extra></extra>")
-    show_chart(fig,350)
+def bar_chart(data, x, y, title, color=BLUE, horizontal=False, height=350, text_auto=False):
+    if data.empty:
+        return None
+    if horizontal:
+        fig = px.bar(data, x=y, y=x, orientation="h", title=title, color_discrete_sequence=[color], text_auto=".2s" if text_auto else False)
+    else:
+        fig = px.bar(data, x=x, y=y, title=title, color_discrete_sequence=[color], text_auto=".2s" if text_auto else False)
+    fig.update_traces(
+        marker=dict(color=color, line=dict(width=0)),
+        hovertemplate="<b>%{x}</b><br>Value: %{y:,.2f}<extra></extra>" if not horizontal else "<b>%{y}</b><br>Value: %{x:,.2f}<extra></extra>",
+        hoverlabel=dict(namelength=-1),
+    )
+    if not horizontal:
+        fig.update_xaxes(tickangle=-20)
+    return chart_layout(fig, height=height, show_legend=False)
+
+
+def pie_chart(data, names, values, title):
+    if data.empty:
+        return None
+    fig = px.pie(
+        data, names=names, values=values, hole=.58, title=title,
+        color_discrete_sequence=PALETTE,
+    )
+    fig.update_traces(
+        textposition="inside", textinfo="percent",
+        marker=dict(line=dict(color=PANEL, width=3)),
+        pull=[0.035] * len(data),
+        hovertemplate="<b>%{label}</b><br>Revenue: ₹%{value:,.0f}<br>Share: %{percent}<extra></extra>",
+    )
+    return chart_layout(fig, height=350, show_legend=True)
+
+
+def safe_group(data, group_col, value_col):
+    if group_col not in data.columns or value_col not in data.columns:
+        return pd.DataFrame(columns=[group_col, value_col])
+    return (
+        data.groupby(group_col, dropna=False)[value_col]
+        .sum().sort_values(ascending=False).reset_index()
+    )
+
+
+# ---------- Data loading ----------
+@st.cache_data(show_spinner=False)
+def read_default_data():
+    candidates = [
+        Path("ai_analysis_results.csv"),
+        Path(__file__).resolve().parent / "ai_analysis_results.csv",
+    ]
+    for path in candidates:
+        if path.exists():
+            return pd.read_csv(path)
+    return None
+
+
+def load_uploaded(file):
+    if file.name.lower().endswith(".csv"):
+        return pd.read_csv(file)
+    return pd.read_excel(file)
+
+
+# ---------- Sidebar / brand ----------
+with st.sidebar:
+    st.markdown(
+        f'<div class="brand"><div class="brand-mark">{svg_icon("restaurant", CYAN, 25)}</div>'
+        f'<div><div class="brand-name">RestaurantIQ</div><div class="brand-sub">Sales intelligence</div></div></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown('<div class="small-muted">BUSINESS OVERVIEW</div>', unsafe_allow_html=True)
+    page = st.radio(
+        "Navigation",
+        ["Overview", "Revenue Analytics", "Products & Locations", "Operations", "AI Intelligence", "Data Explorer"],
+        label_visibility="collapsed",
+    )
+    st.markdown("---")
+    st.markdown('<div class="small-muted">DATA SOURCE</div>', unsafe_allow_html=True)
+    uploaded_file = st.file_uploader("Upload restaurant data", type=["csv", "xlsx", "xls"], label_visibility="visible")
+    st.caption("CSV or Excel • Your original repository data remains unchanged")
+    st.markdown("---")
+
+if uploaded_file is not None:
+    try:
+        raw_df = load_uploaded(uploaded_file)
+        source_name = uploaded_file.name
+    except Exception as exc:
+        st.error(f"Could not read the uploaded file: {exc}")
+        st.stop()
 else:
-    st.info("Date data is not available for the revenue trend.")
+    raw_df = read_default_data()
+    source_name = "ai_analysis_results.csv"
 
-# Product analysis
-st.markdown("### Product analysis")
-a,b = st.columns(2)
-product_revenue = filtered_df.groupby("Product")["Revenue"].sum().sort_values(ascending=False).reset_index()
-product_profit = filtered_df.groupby("Product")["Profit"].sum().sort_values(ascending=False).reset_index()
-with a:
-    fig=px.bar(product_revenue,x="Product",y="Revenue",title="Revenue by product",color_discrete_sequence=["#668BFF"])
-    fig.update_traces(marker_line_width=0,hovertemplate="%{x}<br>Revenue: ₹%{y:,.2f}<extra></extra>")
-    show_chart(fig)
-with b:
-    fig=px.bar(product_profit,x="Product",y="Profit",title="Profit by product",color_discrete_sequence=["#9277F5"])
-    fig.update_traces(marker_line_width=0,hovertemplate="%{x}<br>Profit: ₹%{y:,.2f}<extra></extra>")
-    show_chart(fig)
+if raw_df is None:
+    st.warning("The default dataset `ai_analysis_results.csv` was not found in the repository. Upload a CSV or Excel file in the sidebar to use the dashboard.")
+    st.stop()
 
-# City analysis
-st.markdown("### City analysis")
-city_revenue=filtered_df.groupby("City")["Revenue"].sum().sort_values(ascending=False).reset_index()
-fig=px.bar(city_revenue,x="City",y="Revenue",title="Revenue by city",color="Revenue",color_continuous_scale=[[0,"#344B83"],[.55,"#668BFF"],[1,"#39D7E8"]])
-fig.update_traces(hovertemplate="%{x}<br>Revenue: ₹%{y:,.2f}<extra></extra>")
-fig.update_layout(coloraxis_showscale=False)
-show_chart(fig,390)
+df = raw_df.copy()
+df.columns = [str(c).strip() for c in df.columns]
 
-# Manager analysis
-st.markdown("### Manager performance")
-a,b=st.columns(2)
-manager_revenue=filtered_df.groupby("Manager")["Revenue"].sum().sort_values(ascending=False).reset_index()
-manager_profit=filtered_df.groupby("Manager")["Profit"].sum().sort_values(ascending=False).reset_index()
-with a:
-    fig=px.bar(manager_revenue,x="Manager",y="Revenue",title="Revenue by manager",text_auto=".2s",color_discrete_sequence=["#39D7E8"])
-    show_chart(fig)
-with b:
-    fig=px.bar(manager_profit,x="Manager",y="Profit",title="Profit by manager",text_auto=".2s",color_discrete_sequence=["#9277F5"])
-    show_chart(fig)
+# ---------- Flexible column mapping for uploaded files ----------
+standard_fields = {
+    "Date": ["date", "order date", "transaction date", "sale date"],
+    "Product": ["product", "product name", "item", "item name", "dish", "dish name", "menu item"],
+    "Quantity": ["quantity", "qty", "units", "units sold", "quantity sold"],
+    "Price": ["price", "unit price", "selling price", "sale price"],
+    "Revenue": ["revenue", "sales", "total sales", "total revenue", "sales amount"],
+    "Profit": ["profit", "net profit", "gross profit"],
+    "City": ["city", "location", "branch", "outlet"],
+    "Purchase Type": ["purchase type", "order type", "sales channel", "channel"],
+    "Payment Method": ["payment method", "payment type", "payment"],
+    "Manager": ["manager", "manager name", "supervisor"],
+    "Order ID": ["order id", "order_id", "transaction id", "transaction_id", "invoice id", "invoice_id"],
+}
+rename_map = {}
+if uploaded_file is not None:
+    with st.sidebar.expander("Column mapping", expanded=False):
+        st.caption("Detected matches are preselected. Change any field if needed.")
+        for target, aliases in standard_fields.items():
+            match = next((c for c in df.columns if str(c).strip().lower() in aliases), None)
+            if match is None:
+                match = next((c for c in df.columns if any(a in str(c).strip().lower() for a in aliases)), None)
+            selected = st.selectbox(target, ["— Not available —"] + list(df.columns), index=(list(df.columns).index(match) + 1) if match in df.columns else 0, key=f"map_{target}")
+            if selected != "— Not available —":
+                rename_map[selected] = target
+    df = df.rename(columns=rename_map)
 
-# Purchase and payment analysis
-st.markdown("### Purchase & payment mix")
-a,b=st.columns(2)
-purchase_revenue=filtered_df.groupby("Purchase Type")["Revenue"].sum().reset_index()
-payment_revenue=filtered_df.groupby("Payment Method")["Revenue"].sum().reset_index()
-with a:
-    fig=px.pie(purchase_revenue,names="Purchase Type",values="Revenue",title="Revenue by purchase type",color_discrete_sequence=PALETTE,hole=.48)
-    fig.update_traces(pull=[.035]*len(purchase_revenue),marker=dict(line=dict(color="#101A30",width=3)),hovertemplate="%{label}<br>Revenue: ₹%{value:,.2f}<br>Share: %{percent}<extra></extra>")
-    show_chart(fig)
-with b:
-    fig=px.pie(payment_revenue,names="Payment Method",values="Revenue",title="Revenue by payment method",color_discrete_sequence=PALETTE,hole=.48)
-    fig.update_traces(pull=[.035]*len(payment_revenue),marker=dict(line=dict(color="#101A30",width=3)),hovertemplate="%{label}<br>Revenue: ₹%{value:,.2f}<br>Share: %{percent}<extra></extra>")
-    show_chart(fig)
-
-# Additional trends
-st.markdown("### Additional business trends")
-a,b=st.columns(2)
-if "Date" in filtered_df.columns:
-    monthly_revenue=filtered_df.assign(Month=filtered_df["Date"].dt.to_period("M").astype(str)).groupby("Month")["Revenue"].sum().reset_index()
-    monthly_profit=filtered_df.assign(Month=filtered_df["Date"].dt.to_period("M").astype(str)).groupby("Month")["Profit"].sum().reset_index()
+# Ensure the dashboard can render even when optional fields are absent.
+if "Revenue" not in df.columns and {"Price", "Quantity"}.issubset(df.columns):
+    df["Revenue"] = pd.to_numeric(df["Price"], errors="coerce").fillna(0) * pd.to_numeric(df["Quantity"], errors="coerce").fillna(0)
+for col, default in {
+    "Revenue": 0, "Profit": 0, "Quantity": 0, "Product": "Not available",
+    "City": "Not available", "Manager": "Not available", "Purchase Type": "Not available",
+    "Payment Method": "Not available", "Order ID": None, "AI_Anomaly": "Normal",
+    "AI_Result": "No AI analysis available", "Profit Margin": 0,
+}.items():
+    if col not in df.columns:
+        df[col] = default
+if df["Order ID"].isna().all():
+    df["Order ID"] = range(1, len(df) + 1)
 else:
-    monthly_revenue=pd.DataFrame(columns=["Month","Revenue"]); monthly_profit=pd.DataFrame(columns=["Month","Profit"])
-with a:
-    fig=px.line(monthly_revenue,x="Month",y="Revenue",markers=True,title="Monthly revenue",color_discrete_sequence=["#39D7E8"])
-    fig.update_traces(line=dict(width=3),marker=dict(size=7),hovertemplate="%{x}<br>Revenue: ₹%{y:,.2f}<extra></extra>")
-    show_chart(fig)
-with b:
-    fig=px.line(monthly_profit,x="Month",y="Profit",markers=True,title="Monthly profit",color_discrete_sequence=["#9277F5"])
-    fig.update_traces(line=dict(width=3),marker=dict(size=7),hovertemplate="%{x}<br>Profit: ₹%{y:,.2f}<extra></extra>")
-    show_chart(fig)
+    df["Order ID"] = df["Order ID"].fillna(pd.Series(range(1, len(df) + 1), index=df.index))
+for col in ["Price", "Quantity", "Revenue", "Profit", "Profit Margin"]:
+    df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
+if "Date" in df.columns:
+    df["Date"] = pd.to_datetime(df["Date"], errors="coerce", dayfirst=True)
 
-# Order behaviour
-st.markdown("### Order behaviour")
-a,b=st.columns(2)
-payment_orders=filtered_df.groupby("Payment Method")["Order ID"].nunique().reset_index(name="Orders")
-purchase_orders=filtered_df.groupby("Purchase Type")["Order ID"].nunique().reset_index(name="Orders")
-with a:
-    fig=px.bar(payment_orders,x="Payment Method",y="Orders",title="Orders by payment method",text_auto=True,color_discrete_sequence=["#668BFF"])
-    show_chart(fig)
-with b:
-    fig=px.bar(purchase_orders,x="Purchase Type",y="Orders",title="Orders by purchase type",text_auto=True,color_discrete_sequence=["#39D7E8"])
-    show_chart(fig)
+# ---------- Sidebar filters ----------
+with st.sidebar:
+    st.markdown('<div class="small-muted">FILTERS</div>', unsafe_allow_html=True)
+    products = sorted(df["Product"].dropna().astype(str).unique().tolist())
+    cities = sorted(df["City"].dropna().astype(str).unique().tolist())
+    purchase_types = sorted(df["Purchase Type"].dropna().astype(str).unique().tolist())
+    payment_methods = sorted(df["Payment Method"].dropna().astype(str).unique().tolist())
+    selected_products = st.multiselect("Products", products, default=products)
+    selected_cities = st.multiselect("Cities", cities, default=cities)
+    selected_channels = st.multiselect("Purchase type", purchase_types, default=purchase_types)
+    selected_payments = st.multiselect("Payment method", payment_methods, default=payment_methods)
+    if "Date" in df.columns and df["Date"].notna().any():
+        min_date, max_date = df["Date"].min().date(), df["Date"].max().date()
+        date_range = st.date_input("Date range", value=(min_date, max_date), min_value=min_date, max_value=max_date)
+    else:
+        date_range = ()
+    if st.button("Reset all filters", use_container_width=True):
+        st.rerun()
+    st.markdown("---")
+    st.markdown('<span class="status-pill"><span class="status-dot"></span> Dataset loaded</span>', unsafe_allow_html=True)
+    st.caption(f"{len(df):,} records • {source_name}")
 
-# AI anomaly analysis
-st.markdown("### AI anomaly analysis")
-anomaly_df=filtered_df[filtered_df["AI_Anomaly"].astype(str).str.lower().ne("normal")]
-if anomaly_df.empty:
-    st.success("No anomalies detected in the selected data.")
-else:
-    st.warning(f"{len(anomaly_df)} anomalous records detected.")
-    anomaly_columns=[c for c in ["Order ID","Date","Product","Revenue","Profit","AI_Anomaly"] if c in anomaly_df.columns]
-    st.dataframe(anomaly_df[anomaly_columns],use_container_width=True,hide_index=True)
+filtered = df.copy()
+for col, values in [
+    ("Product", selected_products), ("City", selected_cities),
+    ("Purchase Type", selected_channels), ("Payment Method", selected_payments),
+]:
+    if values:
+        filtered = filtered[filtered[col].astype(str).isin(values)]
+if "Date" in filtered.columns and len(date_range) == 2:
+    start, end = pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1]) + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
+    filtered = filtered[(filtered["Date"] >= start) & (filtered["Date"] <= end)]
 
-# AI business insights
-st.markdown("### AI business insights")
-ai_col1,ai_col2=st.columns(2)
-with ai_col1:
-    st.markdown("#### AI analysis")
-    ai_results=filtered_df["AI_Result"].astype(str).value_counts()
-    if not ai_results.empty:
-        for result,count in ai_results.items(): st.markdown(f"- **{result}** · {count:,} records")
-    else: st.info("No AI analysis available for the selected data.")
-with ai_col2:
-    st.markdown("#### Anomaly status")
-    anomaly_counts=filtered_df["AI_Anomaly"].astype(str).value_counts()
-    if not anomaly_counts.empty:
-        for status,count in anomaly_counts.items():
-            if status.lower()=="normal": st.success(f"{status}: {count:,} records")
-            else: st.warning(f"{status}: {count:,} records")
+if filtered.empty:
+    st.markdown('<div class="hero-title">No records match these filters</div>', unsafe_allow_html=True)
+    st.info("Broaden or reset the filters in the sidebar to see the dashboard.")
+    st.stop()
 
-# Top performers
-st.markdown("### Top performers")
-t1,t2,t3=st.columns(3)
-if not filtered_df.empty:
-    product_quantity=filtered_df.groupby("Product")["Quantity"].sum()
-    profit_by_product=filtered_df.groupby("Product")["Profit"].sum()
-    revenue_by_city=filtered_df.groupby("City")["Revenue"].sum()
-    with t1:
-        if not product_quantity.empty:
-            top_product=product_quantity.idxmax(); top_quantity=product_quantity.max()
-            st.metric("Best-selling product",str(top_product)); st.caption(f"{top_quantity:,.2f} units sold")
-    with t2:
-        if not profit_by_product.empty:
-            best_profit_product=profit_by_product.idxmax(); best_profit=profit_by_product.max()
-            st.metric("Most profitable product",str(best_profit_product)); st.caption(f"₹{best_profit:,.2f} profit")
-    with t3:
-        if not revenue_by_city.empty:
-            best_city=revenue_by_city.idxmax(); best_city_revenue=revenue_by_city.max()
-            st.metric("Top revenue city",str(best_city)); st.caption(f"₹{best_city_revenue:,.2f} revenue")
-else:
-    st.info("No records match the current filters.")
+# ---------- Derived metrics ----------
+total_revenue = filtered["Revenue"].sum()
+total_profit = filtered["Profit"].sum()
+total_quantity = filtered["Quantity"].sum()
+total_orders = filtered["Order ID"].nunique()
+anomaly_mask = filtered["AI_Anomaly"].astype(str).str.lower().ne("normal")
+total_anomalies = int(anomaly_mask.sum())
+profit_margin = (total_profit / total_revenue * 100) if total_revenue else 0
+avg_order_value = total_revenue / total_orders if total_orders else 0
 
-# Data table
-st.markdown("### Restaurant data")
-st.caption(f"Showing {len(filtered_df):,} of {len(df):,} records after filters.")
-st.dataframe(filtered_df,use_container_width=True,hide_index=True)
+# ---------- Header ----------
+st.markdown(
+    f'<div class="eyebrow">RESTAURANT PERFORMANCE / LIVE VIEW</div>'
+    f'<div class="hero-title">Restaurant intelligence,</div>'
+    f'<div class="hero-title" style="background:linear-gradient(90deg,{TEXT},{CYAN});-webkit-background-clip:text;-webkit-text-fill-color:transparent;">beautifully in focus.</div>'
+    f'<div class="hero-copy">A clear view of revenue, profitability, customer orders and operational patterns across your restaurant business.</div>'
+    f'<div style="display:flex;gap:10px;align-items:center;margin-top:17px;flex-wrap:wrap;">'
+    f'<span class="status-pill"><span class="status-dot"></span> Data loaded</span>'
+    f'<span class="small-muted">Source: {source_name}</span>'
+    f'<span class="small-muted">•</span><span class="small-muted">{len(filtered):,} filtered records</span></div>',
+    unsafe_allow_html=True,
+)
+st.write("")
 
-st.divider()
-st.markdown("<div style='text-align:center;color:#788BAA;font-size:12px;letter-spacing:.5px'>RESTAURANTIQ · RESTAURANT SALES INTELLIGENCE</div>",unsafe_allow_html=True)
+# ---------- KPI strip ----------
+if page in ["Overview", "Revenue Analytics"]:
+    section_heading("chart", "Key performance indicators", "Core measures update automatically when you change filters.")
+    k1, k2, k3, k4, k5 = st.columns(5)
+    with k1:
+        st.metric("Total revenue", money(total_revenue), help="Sum of revenue in the filtered dataset.")
+    with k2:
+        st.metric("Total profit", money(total_profit), help="Sum of profit in the filtered dataset.")
+    with k3:
+        st.metric("Items sold", f"{total_quantity:,.0f}")
+    with k4:
+        st.metric("Total orders", f"{total_orders:,}")
+    with k5:
+        st.metric("AI anomalies", f"{total_anomalies:,}", help="Records whose AI_Anomaly value is not Normal.")
+    st.write("")
+
+# ---------- Overview ----------
+if page == "Overview":
+    left, right = st.columns([1.65, 1])
+    with left:
+        section_heading("trend", "Revenue performance", "Daily revenue across the selected date range.")
+        if "Date" in filtered.columns and filtered["Date"].notna().any():
+            daily = filtered.dropna(subset=["Date"]).groupby("Date", as_index=False)["Revenue"].sum()
+            if not daily.empty:
+                fig = px.area(daily, x="Date", y="Revenue", title="Revenue over time", color_discrete_sequence=[BLUE])
+                fig.update_traces(line=dict(color=CYAN, width=2.5), fillcolor="rgba(49,214,232,.12)", hovertemplate="%{x|%d %b %Y}<br>Revenue: ₹%{y:,.0f}<extra></extra>")
+                chart_layout(fig, 390, False)
+                fig.update_layout(hovermode="x")
+                st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+            else:
+                st.info("No valid dates are available for a revenue trend.")
+        else:
+            st.info("A Date column is needed to display the revenue trend.")
+    with right:
+        section_heading("activity", "Business snapshot", "A quick read of the filtered performance.")
+        st.markdown(f'<div class="insight-card"><div class="insight-label">Profit margin</div><div class="insight-value">{profit_margin:.1f}%</div><div class="small-muted">Calculated as total profit divided by total revenue.</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="insight-card"><div class="insight-label">Average order value</div><div class="insight-value">{money(avg_order_value)}</div><div class="small-muted">Revenue divided by unique order IDs.</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="insight-card"><div class="insight-label">Anomaly share</div><div class="insight-value">{(total_anomalies / len(filtered) * 100):.1f}%</div><div class="small-muted">Share of filtered records flagged as non-normal.</div></div>', unsafe_allow_html=True)
+
+    st.write("")
+    section_heading("pin", "Where revenue is coming from", "Top cities and products by revenue.")
+    c1, c2 = st.columns(2)
+    city_rev = safe_group(filtered, "City", "Revenue").head(8)
+    product_rev = safe_group(filtered, "Product", "Revenue").head(8)
+    with c1:
+        fig = bar_chart(city_rev, "City", "Revenue", "Revenue by city", CYAN, horizontal=True, height=360)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+    with c2:
+        fig = bar_chart(product_rev, "Product", "Revenue", "Top products by revenue", BLUE, horizontal=True, height=360)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+
+    section_heading("users", "Top performers", "Highest revenue product, city and most profitable product.")
+    p1, p2, p3 = st.columns(3)
+    best_product = safe_group(filtered, "Product", "Revenue")
+    best_city = safe_group(filtered, "City", "Revenue")
+    best_profit_product = safe_group(filtered, "Product", "Profit")
+    with p1:
+        st.metric("Leading product", str(best_product.iloc[0]["Product"]) if not best_product.empty else "—", money(best_product.iloc[0]["Revenue"]) if not best_product.empty else None)
+    with p2:
+        st.metric("Leading city", str(best_city.iloc[0]["City"]) if not best_city.empty else "—", money(best_city.iloc[0]["Revenue"]) if not best_city.empty else None)
+    with p3:
+        st.metric("Most profitable product", str(best_profit_product.iloc[0]["Product"]) if not best_profit_product.empty else "—", money(best_profit_product.iloc[0]["Profit"]) if not best_profit_product.empty else None)
+
+# ---------- Revenue analytics ----------
+elif page == "Revenue Analytics":
+    section_heading("trend", "Revenue & profitability", "Explore daily and monthly financial performance.")
+    c1, c2 = st.columns(2)
+    with c1:
+        st.metric("Profit margin", f"{profit_margin:.1f}%")
+    with c2:
+        st.metric("Average order value", money(avg_order_value))
+    if "Date" in filtered.columns and filtered["Date"].notna().any():
+        daily = filtered.dropna(subset=["Date"]).groupby("Date", as_index=False).agg(Revenue=("Revenue", "sum"), Profit=("Profit", "sum"))
+        if not daily.empty:
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=daily["Date"], y=daily["Revenue"], name="Revenue", mode="lines+markers", line=dict(color=CYAN, width=2.5), fill="tozeroy", fillcolor="rgba(49,214,232,.08)", hovertemplate="%{x|%d %b %Y}<br>Revenue: ₹%{y:,.0f}<extra></extra>"))
+            fig.add_trace(go.Scatter(x=daily["Date"], y=daily["Profit"], name="Profit", mode="lines+markers", line=dict(color=PURPLE, width=2.2), hovertemplate="%{x|%d %b %Y}<br>Profit: ₹%{y:,.0f}<extra></extra>"))
+            chart_layout(fig, 420)
+            fig.update_layout(title="Daily revenue vs profit", hovermode="x unified")
+            st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+        monthly = filtered.dropna(subset=["Date"]).assign(Month=lambda x: x["Date"].dt.to_period("M").astype(str)).groupby("Month", as_index=False).agg(Revenue=("Revenue", "sum"), Profit=("Profit", "sum"))
+        if not monthly.empty:
+            fig = go.Figure()
+            fig.add_trace(go.Bar(x=monthly["Month"], y=monthly["Revenue"], name="Revenue", marker_color=BLUE, hovertemplate="%{x}<br>Revenue: ₹%{y:,.0f}<extra></extra>"))
+            fig.add_trace(go.Bar(x=monthly["Month"], y=monthly["Profit"], name="Profit", marker_color=PURPLE, hovertemplate="%{x}<br>Profit: ₹%{y:,.0f}<extra></extra>"))
+            chart_layout(fig, 380)
+            fig.update_layout(title="Monthly revenue and profit", barmode="group", hovermode="x")
+            st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+    else:
+        st.info("A Date column is needed for time-based revenue analytics.")
+    section_heading("wallet", "Revenue by sales channel", "Revenue distribution by purchase type and payment method.")
+    c1, c2 = st.columns(2)
+    with c1:
+        fig = pie_chart(safe_group(filtered, "Purchase Type", "Revenue"), "Purchase Type", "Revenue", "Revenue by purchase type")
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    with c2:
+        fig = pie_chart(safe_group(filtered, "Payment Method", "Revenue"), "Payment Method", "Revenue", "Revenue by payment method")
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+
+# ---------- Products and locations ----------
+elif page == "Products & Locations":
+    section_heading("package", "Product intelligence", "Compare product-level revenue, quantity and profitability.")
+    c1, c2 = st.columns(2)
+    product_rev = safe_group(filtered, "Product", "Revenue").head(12)
+    product_profit = safe_group(filtered, "Product", "Profit").head(12)
+    with c1:
+        fig = bar_chart(product_rev, "Product", "Revenue", "Revenue by product", BLUE, horizontal=True, height=420)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    with c2:
+        fig = bar_chart(product_profit, "Product", "Profit", "Profit by product", PURPLE, horizontal=True, height=420)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    quantity = safe_group(filtered, "Product", "Quantity").head(10)
+    fig = bar_chart(quantity, "Product", "Quantity", "Top products by units sold", CYAN, horizontal=True, height=390)
+    if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    section_heading("pin", "City performance", "Compare revenue and profit generated across locations.")
+    city_data = filtered.groupby("City", dropna=False).agg(Revenue=("Revenue", "sum"), Profit=("Profit", "sum"), Orders=("Order ID", "nunique")).reset_index().sort_values("Revenue", ascending=False)
+    if not city_data.empty:
+        fig = go.Figure()
+        fig.add_trace(go.Bar(x=city_data["City"], y=city_data["Revenue"], name="Revenue", marker_color=BLUE, hovertemplate="%{x}<br>Revenue: ₹%{y:,.0f}<extra></extra>"))
+        fig.add_trace(go.Bar(x=city_data["City"], y=city_data["Profit"], name="Profit", marker_color=CYAN, hovertemplate="%{x}<br>Profit: ₹%{y:,.0f}<extra></extra>"))
+        chart_layout(fig, 410)
+        fig.update_layout(title="Revenue and profit by city", barmode="group", hovermode="x")
+        st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False, "modeBarButtonsToRemove": ["resetScale2d"]})
+        st.dataframe(city_data, use_container_width=True, hide_index=True)
+
+# ---------- Operations ----------
+elif page == "Operations":
+    section_heading("users", "Manager performance", "Revenue and profit contribution by manager.")
+    c1, c2 = st.columns(2)
+    manager_rev = safe_group(filtered, "Manager", "Revenue")
+    manager_profit = safe_group(filtered, "Manager", "Profit")
+    with c1:
+        fig = bar_chart(manager_rev, "Manager", "Revenue", "Revenue by manager", BLUE, horizontal=True, height=390)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    with c2:
+        fig = bar_chart(manager_profit, "Manager", "Profit", "Profit by manager", PURPLE, horizontal=True, height=390)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    section_heading("orders", "Order behaviour", "Understand how customers place and pay for orders.")
+    c1, c2 = st.columns(2)
+    with c1:
+        data = filtered.groupby("Payment Method")["Order ID"].nunique().reset_index(name="Orders").sort_values("Orders", ascending=False)
+        fig = bar_chart(data, "Payment Method", "Orders", "Orders by payment method", CYAN, horizontal=True, height=350)
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    with c2:
+        data = filtered.groupby("Purchase Type")["Order ID"].nunique().reset_index(name="Orders").sort_values("Orders", ascending=False)
+        fig = pie_chart(data, "Purchase Type", "Orders", "Orders by purchase type")
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    section_heading("calendar", "Operational summary", "Order volumes and average order value by manager.")
+    manager_summary = filtered.groupby("Manager", dropna=False).agg(Orders=("Order ID", "nunique"), Revenue=("Revenue", "sum"), Profit=("Profit", "sum")).reset_index()
+    manager_summary["Average order value"] = manager_summary["Revenue"] / manager_summary["Orders"].replace(0, pd.NA)
+    st.dataframe(manager_summary.sort_values("Revenue", ascending=False), use_container_width=True, hide_index=True)
+
+# ---------- AI Intelligence ----------
+elif page == "AI Intelligence":
+    section_heading("brain", "AI intelligence centre", "Review the anomaly flags and AI result labels already present in your dataset.")
+    anomaly_df = filtered[filtered["AI_Anomaly"].astype(str).str.lower().ne("normal")].copy()
+    normal_count = len(filtered) - len(anomaly_df)
+    a1, a2, a3 = st.columns(3)
+    a1.metric("Records analysed", f"{len(filtered):,}")
+    a2.metric("Normal records", f"{normal_count:,}")
+    a3.metric("Flagged records", f"{len(anomaly_df):,}")
+    if len(anomaly_df):
+        st.warning(f"{len(anomaly_df):,} records are marked as non-normal by the existing AI analysis.")
+        visible = [c for c in ["Order ID", "Date", "Product", "City", "Revenue", "Profit", "AI_Anomaly", "AI_Result"] if c in anomaly_df.columns]
+        st.dataframe(anomaly_df[visible].sort_values("Revenue", ascending=False), use_container_width=True, hide_index=True)
+    else:
+        st.success("No non-normal records are flagged in the current filtered dataset.")
+    section_heading("activity", "AI result distribution", "Counts of the AI_Result labels stored in the dataset.")
+    result_counts = filtered["AI_Result"].astype(str).value_counts().reset_index()
+    result_counts.columns = ["AI result", "Records"]
+    c1, c2 = st.columns([1, 1.3])
+    with c1:
+        fig = pie_chart(result_counts, "AI result", "Records", "AI result distribution")
+        if fig: st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    with c2:
+        st.dataframe(result_counts, use_container_width=True, hide_index=True)
+        st.caption("This page visualises the AI labels already stored in the data. It does not train a new model or claim a live AI inference.")
+
+# ---------- Data Explorer ----------
+elif page == "Data Explorer":
+    section_heading("orders", "Restaurant data explorer", "Inspect, search and export the currently filtered records.")
+    search = st.text_input("Search records", placeholder="Search across visible text fields...")
+    view_df = filtered.copy()
+    if search:
+        mask = view_df.astype(str).apply(lambda col: col.str.contains(search, case=False, na=False)).any(axis=1)
+        view_df = view_df[mask]
+    st.caption(f"Showing {len(view_df):,} of {len(filtered):,} filtered records")
+    st.dataframe(view_df, use_container_width=True, hide_index=True, height=520)
+    csv_bytes = view_df.to_csv(index=False).encode("utf-8")
+    st.download_button("Download filtered data (CSV)", csv_bytes, file_name="restaurantiq_filtered_data.csv", mime="text/csv")
+
+# ---------- Footer ----------
+st.markdown(
+    f'<div style="border-top:1px solid {BORDER};margin-top:38px;padding-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">'
+    f'<span style="color:{MUTED};font-size:.76rem;">RestaurantIQ · Restaurant Sales Intelligence</span>'
+    f'<span style="color:{MUTED};font-size:.76rem;">Designed for clear, evidence-led business decisions</span></div>',
+    unsafe_allow_html=True,
+)
