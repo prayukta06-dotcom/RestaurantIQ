@@ -14,50 +14,6 @@ st.set_page_config(
 )
 st.markdown(
     """
-    /* Professional dashboard styling */
-
-.stApp {
-    background-color: #f7f8fc;
-}
-
-/* Main content */
-.block-container {
-    padding-top: 1.5rem !important;
-}
-
-/* Headings */
-h1, h2, h3 {
-    color: #19243a !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.5px;
-}
-
-/* KPI cards */
-[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e5e9f2;
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 2px 8px rgba(30,50,90,0.04);
-}
-
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background-color: #ffffff;
-    border-right: 1px solid #e5e9f2;
-}
-
-/* Buttons */
-.stButton button {
-    border-radius: 8px;
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-.stButton button:hover {
-    border-color: #4263eb;
-    color: #4263eb;
-}
     <style>
   div[data-testid="stMetricValue"] {
     color: #111111 !important;
