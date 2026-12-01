@@ -30,8 +30,9 @@ CYAN = "#31D6E8"
 PURPLE = "#9B8CFF"
 GREEN = "#34D399"
 AMBER = "#FBBF24"
+RED = "#FB7185"
 GRID = "rgba(148, 163, 184, 0.13)"
-PALETTE = [BLUE, CYAN, PURPLE, "#38BDF8", "#A78BFA", GREEN, AMBER, "#64748B"]
+PALETTE = [BLUE, CYAN, PURPLE, "#38BDF8", "#A78BFA", GREEN, AMBER, "#F472B6"]
 
 st.markdown(
     f"""
@@ -56,11 +57,30 @@ st.markdown(
     }}
     [data-testid="stHeader"] {{ background: rgba(10,16,32,.88); }}
     [data-testid="stToolbar"] {{ right: 1rem; }}
-    [data-testid="stSidebar"] {{
-        background: linear-gradient(180deg, #0D1729 0%, #0A1425 100%);
-        border-right: 1px solid {BORDER};
+    /* Sidebar only: clean white surface; the main dashboard remains navy. */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div:first-child,
+    [data-testid="stSidebar"] section {{
+        background:#FFFFFF !important;
+        color:#17263B !important;
+        border-right:1px solid #DCE5EF;
     }}
     [data-testid="stSidebar"] > div:first-child {{ padding-top: 1.1rem; }}
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] h4,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
+        color:#26384D !important;
+    }}
+    [data-testid="stSidebar"] .brand-name {{ color:#10243B !important; }}
+    [data-testid="stSidebar"] .brand-sub {{ color:#64758B !important; }}
+    [data-testid="stSidebar"] .small-muted {{ color:#52657B !important; }}
+    [data-testid="stSidebar"] hr {{ border-color:#D7E0EA !important; }}
     .block-container {{ padding-top: 1.35rem; padding-bottom: 3rem; max-width: 1600px; }}
     h1, h2, h3, h4 {{ font-family: 'Manrope', sans-serif !important; color: {TEXT} !important; letter-spacing: -.025em; }}
     p, label, span, div {{ }}
@@ -97,64 +117,29 @@ st.markdown(
     }}
     [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
 
-    /* Sidebar collapse arrow: crisp white on the navy sidebar. */
-    [data-testid="stSidebarCollapseButton"] button,
-    [data-testid="stSidebarCollapseButton"] span {{
-        color: #F7FBFF !important;
-    }}
-    [data-testid="stSidebarCollapseButton"] svg {{
-        fill: #F7FBFF !important;
-        color: #F7FBFF !important;
-    }}
-
-    /* Multiselect outer boxes: deep navy with a fine blue border. */
-    [data-testid="stMultiSelect"] [data-baseweb="select"] > div {{
-        background: #0B1430 !important;
-        border: 1px solid #53658F !important;
-        border-radius: 12px !important;
-        box-shadow: none !important;
-        min-height: 46px;
-    }}
-    /* Selected values: individual muted-blue chips inside the dark box. */
+    /* Selected filter chips: light cyan-blue, matching RestaurantIQ accents. */
     [data-testid="stMultiSelect"] [data-baseweb="tag"] {{
-        background: #24365F !important;
-        border: 1px solid #304875 !important;
-        border-radius: 8px !important;
-        color: #F1F5FF !important;
-        box-shadow: none !important;
+        background:#31D6E8 !important;
+        background-color:#31D6E8 !important;
+        border:1px solid #20BFD3 !important;
+        border-radius:8px !important;
+        color:#10243B !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] span {{
-        color: #F1F5FF !important;
-        font-weight: 500 !important;
+        color:#10243B !important;
+        font-weight:650 !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {{
-        fill: #C5D9F2 !important;
-        color: #C5D9F2 !important;
+        fill:#10243B !important;
+        color:#10243B !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {{
-        background: #2B416F !important;
-        border-color: #6681B5 !important;
-    }}
-    [data-testid="stMultiSelect"] [data-baseweb="select"] svg {{
-        color: #C5D9F2 !important;
-        fill: #C5D9F2 !important;
-    }}
-
-    /* Date range field: muted periwinkle fill and a clear light border. */
-    [data-testid="stDateInput"] [data-baseweb="input"] > div {{
-        background: #5C70A3 !important;
-        border: 1px solid #E8EEF8 !important;
-        border-radius: 12px !important;
-        box-shadow: none !important;
-    }}
-    [data-testid="stDateInput"] input {{
-        background: transparent !important;
-        color: #263650 !important;
-        -webkit-text-fill-color: #263650 !important;
-    }}
-    [data-testid="stDateInput"] svg {{
-        color: #263650 !important;
-        fill: #263650 !important;
+        background:#69E4F0 !important;
+        background-color:#69E4F0 !important;
+        border-color:#31D6E8 !important;
+        color:#FFFFFF !important;
+        box-shadow:0 1px 5px rgba(0,0,0,.12) !important;
     }}
     @media (max-width: 900px) {{
         [data-testid="stMetricValue"] div {{ font-size: 1rem !important; }}
@@ -201,351 +186,179 @@ st.markdown(
     }}
     .insight-label {{ color:{MUTED};font-size:.73rem;text-transform:uppercase;letter-spacing:.10em;font-weight:700; }}
     .insight-value {{ color:{TEXT};font:750 1.1rem 'Manrope',sans-serif;margin-top:5px; }}
-    .small-muted {{ color:{MUTED};font-size:.78rem; }}
+    .small-muted {{ color:#B8C8DD;font-size:.80rem; }}
+
+    /* Improve contrast for sidebar navigation and all supporting labels. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p,
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {{
+        color:#17263B !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+        font-weight:600 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [aria-checked="true"] {{
+        color:#FFFFFF !important;
+    }}
+    /* Change the selected sidebar navigation radio from Streamlit red to cyan-blue. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {{
+        border-color:#65DDF2 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child {{
+        border-color:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+        box-shadow:inset 0 0 0 3px #FFFFFF !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child > div,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child > div {{
+        background-color:#65DDF2 !important;
+    }}
+    /* Sidebar collapse/expand arrow: dark navy on the white sidebar. */
+    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+    [data-testid="stSidebar"] button[kind="headerNoPadding"] {{
+        color:#17263B !important;
+        background:transparent !important;
+        border-color:#D7E0EA !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
+    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg path,
+    [data-testid="stSidebar"] button[kind="headerNoPadding"] svg,
+    [data-testid="stSidebar"] button[kind="headerNoPadding"] svg path {{
+        color:#17263B !important;
+        fill:#17263B !important;
+        stroke:#17263B !important;
+    }}
+
+    /* Exact Streamlit radio indicator element identified in browser DevTools. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-selected="true"] .st-emotion-cache-h10th0 {{
+        background:#31D6E8 !important;
+        background-color:#31D6E8 !important;
+        border:1px solid #31D6E8 !important;
+        box-shadow:inset 0 0 0 3px #FFFFFF !important;
+    }}
+
+    /* Robust fallback for Streamlit/BaseWeb radio DOM variants.
+       The selected radio is identified by its checked input, not its label. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {{
+        accent-color:#65DDF2 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child {{
+        background:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+        border:2px solid #65DDF2 !important;
+        box-shadow:inset 0 0 0 3px #FFFFFF !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child > div,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child > div {{
+        background:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+    }}
+    [data-testid="stSidebar"] .small-muted {{
+        color:#B9CBE2 !important;
+        font-weight:700;
+        letter-spacing:.06em;
+    }}
+
+    /* Make the small uploader limit/help text readable instead of dim brown. */
+    [data-testid="stFileUploader"] small,
+    [data-testid="stFileUploader"] span,
+    [data-testid="stFileUploader"] p,
+    [data-testid="stFileUploaderDropzoneInstructions"],
+    [data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {{
+        color:#C6D5E9 !important;
+        opacity:1 !important;
+    }}
+    [data-testid="stFileUploader"] button {{
+        color:#17304D !important;
+        font-weight:700 !important;
+    }}
+    [data-testid="stCaptionContainer"],
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
+        color:#B8C8DD !important;
+    }}
+    .eyebrow {{
+        color:#65E8F3 !important;
+        font-size:.76rem;
+        font-weight:800;
+        letter-spacing:.16em;
+        text-shadow:0 0 12px rgba(49,214,232,.18);
+    }}
     div.stButton > button {{
         border-radius:10px;border:1px solid rgba(79,140,255,.35);
         background:rgba(79,140,255,.12);color:{TEXT};font-weight:600;
     }}
     div.stButton > button:hover {{ border-color:{CYAN};color:white;background:rgba(49,214,232,.12); }}
-    /* Keep general select/input styling separate from the sidebar filters above. */
-    div[data-baseweb="select"] > div {{
-        border-radius:10px !important;
-    }}
-    div[data-baseweb="input"] > div {{
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
         background-color:#14243B !important;border-color:{BORDER} !important;border-radius:10px !important;
     }}
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] section {{
+        background:#F3F6FA !important;border:1px dashed #AFC2D8 !important;border-radius:12px;
+    }}
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] button {{
+        background:#FFFFFF !important;color:#17263B !important;border:1px solid #CBD5E1 !important;
+    }}
     [data-testid="stFileUploader"] section {{
-        background:rgba(20,36,59,.65);border:1px dashed rgba(79,140,255,.4);border-radius:12px;
+        background:rgba(20,36,59,.78);border:1px dashed rgba(79,140,255,.55);border-radius:12px;
     }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
+
+    /* Force BaseWeb multiselect chips (including their nested styled wrapper) to cyan. */
+    [data-testid="stMultiSelect"] [data-baseweb="tag"],
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] > div,
+    div[data-baseweb="tag"] {{
+        background:#31D6E8 !important;
+        background-color:#31D6E8 !important;
+        border:1px solid #20BFD3 !important;
+        border-radius:9px !important;
+        color:#FFFFFF !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+    div[data-baseweb="tag"] * {{
+        background-color:transparent !important;
+        color:#FFFFFF !important;
+        fill:#FFFFFF !important;
+        stroke:#FFFFFF !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
+    div[data-baseweb="tag"] svg {{
+        color:#10243B !important;
+        fill:#10243B !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
+    [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
+    div[data-baseweb="tag"]:hover {{
+        background:#69E4F0 !important;
+        background-color:#69E4F0 !important;
+        border-color:#31D6E8 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+    [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
+        background:#F3F6FA !important;
+        background-color:#F3F6FA !important;
+        border:1px solid #D7E0EA !important;
+        border-radius:11px !important;
+        color:#17263B !important;
+        box-shadow:none !important;
+    }}
+    [data-testid="stMultiSelect"] input,
+    [data-testid="stMultiSelect"] [role="combobox"] {{
+        color:#17263B !important;
+        caret-color:#31D6E8 !important;
+    }}
+    [data-testid="stMultiSelect"] svg {{
+        color:#52657B !important;
+        fill:#52657B !important;
+    }}
     footer {{ visibility:hidden; }}
     </style>
     """,
-    unsafe_allow_html=True,
-)
-
-# ---------- Final UI overrides: white sidebar + navy filter controls ----------
-# Loaded after the base stylesheet so these rules take precedence. Every rule is
-# scoped to the sidebar, its widgets, or the dropdown popovers those widgets open,
-# so the main dashboard styling is unaffected.
-st.markdown(
-    """
-<style>
-/* ===== 1. Sidebar surface: pure white, dark navy text ===== */
-section[data-testid="stSidebar"],
-[data-testid="stSidebar"],
-[data-testid="stSidebar"] > div:first-child,
-[data-testid="stSidebarContent"],
-[data-testid="stSidebarUserContent"] {
-    background: #FFFFFF !important;
-    background-image: none !important;
-}
-[data-testid="stSidebar"] {
-    border-right: 1px solid #E3E8F0 !important;
-    color: #172B45 !important;
-}
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] small,
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] h4,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label {
-    color: #172B45 !important;
-}
-/* Branding and section headings */
-[data-testid="stSidebar"] .brand-name { color: #172B45 !important; }
-[data-testid="stSidebar"] .brand-sub { color: #172B45 !important; opacity: .72; }
-[data-testid="stSidebar"] .brand-mark {
-    background: linear-gradient(135deg, rgba(79,140,255,.14), rgba(49,214,232,.16)) !important;
-    border: 1px solid rgba(79,140,255,.38) !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] .small-muted {
-    color: #172B45 !important;
-    font-weight: 700 !important;
-    letter-spacing: .10em;
-    opacity: .78;
-}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { opacity: .8; }
-[data-testid="stSidebar"] hr { border-color: #E3E8F0 !important; }
-/* Dataset status pill: keep green, readable on white */
-[data-testid="stSidebar"] .status-pill {
-    background: rgba(52,211,153,.12) !important;
-    border-color: rgba(16,150,105,.35) !important;
-    color: #0E7A55 !important;
-}
-/* Upload area and instructions */
-[data-testid="stSidebar"] [data-testid="stFileUploader"] section,
-[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
-    background: #F4F7FC !important;
-    border: 1px dashed #8FA6CF !important;
-    border-radius: 12px !important;
-}
-[data-testid="stSidebar"] [data-testid="stFileUploader"] section *,
-[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] *,
-[data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] * {
-    color: #172B45 !important;
-}
-[data-testid="stSidebar"] [data-testid="stFileUploader"] section svg { fill: #172B45 !important; }
-[data-testid="stSidebar"] [data-testid="stFileUploader"] button {
-    background: #FFFFFF !important;
-    color: #172B45 !important;
-    border: 1px solid #8FA6CF !important;
-    border-radius: 8px !important;
-}
-/* Column-mapping expander (shown after an upload) */
-[data-testid="stSidebar"] [data-testid="stExpander"] details {
-    background: #FFFFFF !important;
-    border: 1px solid #E3E8F0 !important;
-    border-radius: 12px !important;
-}
-[data-testid="stSidebar"] [data-testid="stExpander"] summary,
-[data-testid="stSidebar"] [data-testid="stExpander"] summary * {
-    color: #172B45 !important;
-    fill: #172B45 !important;
-}
-
-/* ===== Sidebar collapse / expand arrow: dark navy ===== */
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stSidebarCollapseButton"] span,
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stSidebar"] [data-testid="baseButton-headerNoPadding"],
-[data-testid="stSidebar"] [data-testid="baseButton-headerNoPadding"] * {
-    color: #172B45 !important;
-    fill: #172B45 !important;
-}
-[data-testid="stSidebarCollapseButton"] button:hover {
-    background: #EEF3FA !important;
-}
-/* Expand control sits on the dark header when the sidebar is collapsed:
-   give it a white chip so the navy arrow stays visible. */
-[data-testid="stExpandSidebarButton"],
-[data-testid="collapsedControl"] button {
-    background: #FFFFFF !important;
-    border: 1px solid #D5DEEB !important;
-    border-radius: 8px !important;
-}
-[data-testid="stExpandSidebarButton"],
-[data-testid="stExpandSidebarButton"] *,
-[data-testid="collapsedControl"] button,
-[data-testid="collapsedControl"] button * {
-    color: #172B45 !important;
-    fill: #172B45 !important;
-}
-
-/* ===== 2. Sidebar navigation (radio) ===== */
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] {
-    padding: 4px 0 !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] p,
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] div {
-    color: #172B45 !important;
-}
-/* Inactive indicator: subtle light grey */
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
-    background-color: #E6EAF0 !important;
-    border: 1px solid #D3DAE4 !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child > div {
-    background-color: #FFFFFF !important;
-}
-/* Selected indicator: light cyan */
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {
-    background-color: #31D6E8 !important;
-    border-color: #31D6E8 !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) > div:first-child > div {
-    background-color: #FFFFFF !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
-    font-weight: 700 !important;
-}
-
-/* ===== 3. Multi-select filters (Products, Cities, Purchase type, Payment method) ===== */
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div:hover {
-    background: #0B1430 !important;
-    background-color: #0B1430 !important;
-    border: 1px solid #53658F !important;
-    border-radius: 12px !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div:hover {
-    border-color: #7F95C6 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div:focus-within {
-    border-color: #8FB3FF !important;
-    box-shadow: 0 0 0 1px #8FB3FF !important;
-}
-/* Inner wrappers stay transparent so no white/grey shows through */
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div > div {
-    background: transparent !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] input {
-    color: #F1F5FF !important;
-    -webkit-text-fill-color: #F1F5FF !important;
-    caret-color: #F1F5FF !important;
-    background: transparent !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [aria-hidden="true"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div > div:first-child > div:not([data-baseweb="tag"]) {
-    color: #C5D9F2 !important;
-}
-/* Selected chips: muted blue, white text, light-blue remove icon — no red */
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] span[data-baseweb="tag"] {
-    background: #24365F !important;
-    background-color: #24365F !important;
-    border: 1px solid #304875 !important;
-    border-radius: 8px !important;
-    color: #F1F5FF !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {
-    background: #2B416F !important;
-    background-color: #2B416F !important;
-    border-color: #6681B5 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] span,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] div {
-    color: #F1F5FF !important;
-    font-weight: 500 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] span[role="presentation"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] [role="presentation"] {
-    background: transparent !important;
-    color: #C5D9F2 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg path {
-    fill: #C5D9F2 !important;
-    color: #C5D9F2 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] [role="presentation"]:hover svg,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] [role="presentation"]:hover svg path {
-    fill: #FFFFFF !important;
-}
-
-/* ===== 4. Dropdown arrow, clear-all icon, dropdown menus ===== */
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg path,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [role="button"] {
-    fill: #C5D9F2 !important;
-    color: #C5D9F2 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [role="button"]:hover svg,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [role="button"]:hover svg path {
-    fill: #FFFFFF !important;
-}
-/* Option lists render in a floating popover outside the sidebar. The only
-   select widgets in this app live in the sidebar, so this styles their menus. */
-div[data-baseweb="popover"] ul[role="listbox"],
-div[data-baseweb="popover"] [data-baseweb="menu"],
-div[data-baseweb="popover"] [data-testid="stSelectboxVirtualDropdown"] {
-    background: #0B1430 !important;
-    background-color: #0B1430 !important;
-    border: 1px solid #53658F !important;
-    border-radius: 12px !important;
-}
-div[data-baseweb="popover"] ul[role="listbox"] li,
-div[data-baseweb="popover"] [role="option"] {
-    background: #0B1430 !important;
-    background-color: #0B1430 !important;
-    color: #F1F5FF !important;
-}
-div[data-baseweb="popover"] [role="option"] *,
-div[data-baseweb="popover"] ul[role="listbox"] li * {
-    color: #F1F5FF !important;
-}
-div[data-baseweb="popover"] ul[role="listbox"] li:hover,
-div[data-baseweb="popover"] [role="option"]:hover,
-div[data-baseweb="popover"] [role="option"][aria-selected="true"],
-div[data-baseweb="popover"] li[aria-selected="true"] {
-    background: #24365F !important;
-    background-color: #24365F !important;
-}
-
-/* ===== 5. Date range field ===== */
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"],
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] > div {
-    background: #5C70A3 !important;
-    background-color: #5C70A3 !important;
-    border-radius: 12px !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] {
-    border: 1px solid #FFFFFF !important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] > div {
-    border: none !important;
-    /* Calendar icon, drawn in dark navy at the right edge of the field */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23172B45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: right 12px center !important;
-    background-size: 18px 18px !important;
-    padding-right: 38px !important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"]:focus-within {
-    border-color: #FFFFFF !important;
-    box-shadow: 0 0 0 2px rgba(49,214,232,.55) !important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] input {
-    background: transparent !important;
-    color: #172B45 !important;
-    -webkit-text-fill-color: #172B45 !important;
-    font-weight: 600 !important;
-    caret-color: #172B45 !important;
-}
-[data-testid="stSidebar"] [data-testid="stDateInput"] svg {
-    fill: #172B45 !important;
-    color: #172B45 !important;
-}
-/* Calendar popup: keep the selected range blue instead of the default red */
-div[data-baseweb="calendar"] [aria-selected="true"]::after,
-div[data-baseweb="calendar"] [aria-selected="true"] > div {
-    background-color: #4F8CFF !important;
-    border-color: #4F8CFF !important;
-}
-
-/* ===== 6. Reset all filters button ===== */
-[data-testid="stSidebar"] div.stButton > button,
-[data-testid="stSidebar"] [data-testid="stButton"] > button {
-    background: #0B1430 !important;
-    border: 1px solid #53658F !important;
-    border-radius: 10px !important;
-    color: #F1F5FF !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] div.stButton > button *,
-[data-testid="stSidebar"] [data-testid="stButton"] > button * {
-    color: #F1F5FF !important;
-}
-[data-testid="stSidebar"] div.stButton > button:hover,
-[data-testid="stSidebar"] [data-testid="stButton"] > button:hover {
-    background: #24365F !important;
-    border-color: #8FB3FF !important;
-}
-[data-testid="stSidebar"] div.stButton > button:focus:not(:active),
-[data-testid="stSidebar"] [data-testid="stButton"] > button:focus-visible {
-    border-color: #8FB3FF !important;
-    box-shadow: 0 0 0 1px #8FB3FF !important;
-    color: #F1F5FF !important;
-}
-[data-testid="stSidebar"] div.stButton > button:active {
-    background: #2B416F !important;
-    color: #F1F5FF !important;
-}
-</style>
-""",
     unsafe_allow_html=True,
 )
 
