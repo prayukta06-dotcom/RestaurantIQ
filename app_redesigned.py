@@ -98,26 +98,28 @@ st.markdown(
     }}
     [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
 
-    /* Premium navy/cyan selected chips in the sidebar multiselect filters. */
+    /* White selected chips for clear, neutral filter styling. */
     [data-testid="stMultiSelect"] [data-baseweb="tag"] {{
-        background: linear-gradient(135deg, #183B68 0%, #17465B 100%) !important;
-        border: 1px solid rgba(49,214,232,.34) !important;
-        border-radius: 8px !important;
-        color: #E8F7FF !important;
-        box-shadow: 0 2px 8px rgba(10,30,58,.22);
+        background:#FFFFFF !important;
+        background-color:#FFFFFF !important;
+        border:1px solid #D5DFEA !important;
+        border-radius:8px !important;
+        color:#17263B !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] span {{
-        color: #E8F7FF !important;
-        font-weight: 600 !important;
+        color:#17263B !important;
+        font-weight:600 !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {{
-        fill: #8DEAF2 !important;
-        color: #8DEAF2 !important;
+        fill:#42566F !important;
+        color:#42566F !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {{
-        background: linear-gradient(135deg, #20518A 0%, #176174 100%) !important;
-        border-color: rgba(49,214,232,.72) !important;
-        box-shadow: 0 0 12px rgba(49,214,232,.15);
+        background:#F1F5F9 !important;
+        background-color:#F1F5F9 !important;
+        border-color:#AABACC !important;
+        box-shadow:0 1px 5px rgba(0,0,0,.14) !important;
     }}
     @media (max-width: 900px) {{
         [data-testid="stMetricValue"] div {{ font-size: 1rem !important; }}
@@ -178,6 +180,39 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] [aria-checked="true"] {{
         color:#FFFFFF !important;
     }}
+    /* Change the selected sidebar navigation radio from Streamlit red to cyan-blue. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {{
+        border-color:#65DDF2 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child {{
+        border-color:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+        box-shadow:inset 0 0 0 3px #0D1729 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child > div,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child > div {{
+        background-color:#65DDF2 !important;
+    }}
+
+    /* Robust fallback for Streamlit/BaseWeb radio DOM variants.
+       The selected radio is identified by its checked input, not its label. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {{
+        accent-color:#65DDF2 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child {{
+        background:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+        border:2px solid #65DDF2 !important;
+        box-shadow:inset 0 0 0 3px #0D1729 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child > div,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child > div {{
+        background:#65DDF2 !important;
+        background-color:#65DDF2 !important;
+    }}
     [data-testid="stSidebar"] .small-muted {{
         color:#B9CBE2 !important;
         font-weight:700;
@@ -221,32 +256,36 @@ st.markdown(
     }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
 
-    /* Strong, version-tolerant overrides for Streamlit's multiselect widgets.
-       Keep the selected filter chips navy/cyan instead of the default red. */
+    /* Final high-specificity override: selected multiselect chips are white. */
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"],
     [data-testid="stMultiSelect"] [data-baseweb="tag"],
-    [data-testid="stMultiSelect"] div[data-baseweb="tag"],
     div[data-baseweb="tag"] {{
-        background:linear-gradient(135deg,#183B68 0%,#15506A 100%) !important;
-        background-color:#183B68 !important;
-        border:1px solid rgba(49,214,232,.55) !important;
+        background:#FFFFFF !important;
+        background-color:#FFFFFF !important;
+        border:1px solid #D5DFEA !important;
         border-radius:9px !important;
-        color:#F1FAFF !important;
-        box-shadow:0 2px 9px rgba(0,0,0,.20) !important;
+        color:#17263B !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
     }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
     [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
     div[data-baseweb="tag"] * {{
-        color:#F1FAFF !important;
-        fill:#9BEAF2 !important;
+        color:#17263B !important;
+        fill:#42566F !important;
     }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
     div[data-baseweb="tag"] svg {{
-        color:#9BEAF2 !important;
-        fill:#9BEAF2 !important;
+        color:#42566F !important;
+        fill:#42566F !important;
     }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
     div[data-baseweb="tag"]:hover {{
-        background:linear-gradient(135deg,#20518A 0%,#176174 100%) !important;
-        border-color:#65E8F3 !important;
+        background:#F1F5F9 !important;
+        background-color:#F1F5F9 !important;
+        border-color:#AABACC !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
     [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
