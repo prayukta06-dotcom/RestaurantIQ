@@ -164,7 +164,50 @@ st.markdown(
     }}
     .insight-label {{ color:{MUTED};font-size:.73rem;text-transform:uppercase;letter-spacing:.10em;font-weight:700; }}
     .insight-value {{ color:{TEXT};font:750 1.1rem 'Manrope',sans-serif;margin-top:5px; }}
-    .small-muted {{ color:{MUTED};font-size:.78rem; }}
+    .small-muted {{ color:#B8C8DD;font-size:.80rem; }}
+
+    /* Improve contrast for sidebar navigation and all supporting labels. */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p,
+    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {{
+        color:#EAF2FF !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+        font-weight:600 !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stRadio"] [aria-checked="true"] {{
+        color:#FFFFFF !important;
+    }}
+    [data-testid="stSidebar"] .small-muted {{
+        color:#B9CBE2 !important;
+        font-weight:700;
+        letter-spacing:.06em;
+    }}
+
+    /* Make the small uploader limit/help text readable instead of dim brown. */
+    [data-testid="stFileUploader"] small,
+    [data-testid="stFileUploader"] span,
+    [data-testid="stFileUploader"] p,
+    [data-testid="stFileUploaderDropzoneInstructions"],
+    [data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {{
+        color:#C6D5E9 !important;
+        opacity:1 !important;
+    }}
+    [data-testid="stFileUploader"] button {{
+        color:#17304D !important;
+        font-weight:700 !important;
+    }}
+    [data-testid="stCaptionContainer"],
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
+        color:#B8C8DD !important;
+    }}
+    .eyebrow {{
+        color:#65E8F3 !important;
+        font-size:.76rem;
+        font-weight:800;
+        letter-spacing:.16em;
+        text-shadow:0 0 12px rgba(49,214,232,.18);
+    }}
     div.stButton > button {{
         border-radius:10px;border:1px solid rgba(79,140,255,.35);
         background:rgba(79,140,255,.12);color:{TEXT};font-weight:600;
@@ -174,9 +217,55 @@ st.markdown(
         background-color:#14243B !important;border-color:{BORDER} !important;border-radius:10px !important;
     }}
     [data-testid="stFileUploader"] section {{
-        background:rgba(20,36,59,.65);border:1px dashed rgba(79,140,255,.4);border-radius:12px;
+        background:rgba(20,36,59,.78);border:1px dashed rgba(79,140,255,.55);border-radius:12px;
     }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
+
+    /* Strong, version-tolerant overrides for Streamlit's multiselect widgets.
+       Keep the selected filter chips navy/cyan instead of the default red. */
+    [data-testid="stMultiSelect"] [data-baseweb="tag"],
+    [data-testid="stMultiSelect"] div[data-baseweb="tag"],
+    div[data-baseweb="tag"] {{
+        background:linear-gradient(135deg,#183B68 0%,#15506A 100%) !important;
+        background-color:#183B68 !important;
+        border:1px solid rgba(49,214,232,.55) !important;
+        border-radius:9px !important;
+        color:#F1FAFF !important;
+        box-shadow:0 2px 9px rgba(0,0,0,.20) !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+    div[data-baseweb="tag"] * {{
+        color:#F1FAFF !important;
+        fill:#9BEAF2 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
+    div[data-baseweb="tag"] svg {{
+        color:#9BEAF2 !important;
+        fill:#9BEAF2 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
+    div[data-baseweb="tag"]:hover {{
+        background:linear-gradient(135deg,#20518A 0%,#176174 100%) !important;
+        border-color:#65E8F3 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+    [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
+        background:#14243B !important;
+        background-color:#14243B !important;
+        border:1px solid rgba(148,163,184,.28) !important;
+        border-radius:11px !important;
+        color:#E8EEF8 !important;
+        box-shadow:none !important;
+    }}
+    [data-testid="stMultiSelect"] input,
+    [data-testid="stMultiSelect"] [role="combobox"] {{
+        color:#E8EEF8 !important;
+        caret-color:#31D6E8 !important;
+    }}
+    [data-testid="stMultiSelect"] svg {{
+        color:#B9D2EA !important;
+        fill:#B9D2EA !important;
+    }}
     footer {{ visibility:hidden; }}
     </style>
     """,
