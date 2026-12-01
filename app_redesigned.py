@@ -57,30 +57,11 @@ st.markdown(
     }}
     [data-testid="stHeader"] {{ background: rgba(10,16,32,.88); }}
     [data-testid="stToolbar"] {{ right: 1rem; }}
-    /* Sidebar only: clean white surface; the main dashboard remains navy. */
-    [data-testid="stSidebar"],
-    [data-testid="stSidebar"] > div:first-child,
-    [data-testid="stSidebar"] section {{
-        background:#FFFFFF !important;
-        color:#17263B !important;
-        border-right:1px solid #DCE5EF;
+    [data-testid="stSidebar"] {{
+        background: linear-gradient(180deg, #0D1729 0%, #0A1425 100%);
+        border-right: 1px solid {BORDER};
     }}
     [data-testid="stSidebar"] > div:first-child {{ padding-top: 1.1rem; }}
-    [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3,
-    [data-testid="stSidebar"] h4,
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
-        color:#26384D !important;
-    }}
-    [data-testid="stSidebar"] .brand-name {{ color:#10243B !important; }}
-    [data-testid="stSidebar"] .brand-sub {{ color:#64758B !important; }}
-    [data-testid="stSidebar"] .small-muted {{ color:#52657B !important; }}
-    [data-testid="stSidebar"] hr {{ border-color:#D7E0EA !important; }}
     .block-container {{ padding-top: 1.35rem; padding-bottom: 3rem; max-width: 1600px; }}
     h1, h2, h3, h4 {{ font-family: 'Manrope', sans-serif !important; color: {TEXT} !important; letter-spacing: -.025em; }}
     p, label, span, div {{ }}
@@ -117,29 +98,28 @@ st.markdown(
     }}
     [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
 
-    /* Selected filter chips: light cyan-blue, matching RestaurantIQ accents. */
+    /* White selected chips for clear, neutral filter styling. */
     [data-testid="stMultiSelect"] [data-baseweb="tag"] {{
-        background:#31D6E8 !important;
-        background-color:#31D6E8 !important;
-        border:1px solid #20BFD3 !important;
+        background:#FFFFFF !important;
+        background-color:#FFFFFF !important;
+        border:1px solid #D5DFEA !important;
         border-radius:8px !important;
-        color:#10243B !important;
-        box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
+        color:#17263B !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] span {{
-        color:#10243B !important;
-        font-weight:650 !important;
+        color:#17263B !important;
+        font-weight:600 !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {{
-        fill:#10243B !important;
-        color:#10243B !important;
+        fill:#42566F !important;
+        color:#42566F !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {{
-        background:#69E4F0 !important;
-        background-color:#69E4F0 !important;
-        border-color:#31D6E8 !important;
-        color:#FFFFFF !important;
-        box-shadow:0 1px 5px rgba(0,0,0,.12) !important;
+        background:#F1F5F9 !important;
+        background-color:#F1F5F9 !important;
+        border-color:#AABACC !important;
+        box-shadow:0 1px 5px rgba(0,0,0,.14) !important;
     }}
     @media (max-width: 900px) {{
         [data-testid="stMetricValue"] div {{ font-size: 1rem !important; }}
@@ -192,7 +172,7 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] label,
     [data-testid="stSidebar"] [data-testid="stRadio"] label p,
     [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {{
-        color:#17263B !important;
+        color:#EAF2FF !important;
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
         font-weight:600 !important;
@@ -209,35 +189,11 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child {{
         border-color:#65DDF2 !important;
         background-color:#65DDF2 !important;
-        box-shadow:inset 0 0 0 3px #FFFFFF !important;
+        box-shadow:inset 0 0 0 3px #0D1729 !important;
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child > div,
     [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child > div {{
         background-color:#65DDF2 !important;
-    }}
-    /* Sidebar collapse/expand arrow: dark navy on the white sidebar. */
-    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
-    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
-    [data-testid="stSidebar"] button[kind="headerNoPadding"] {{
-        color:#17263B !important;
-        background:transparent !important;
-        border-color:#D7E0EA !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
-    [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg path,
-    [data-testid="stSidebar"] button[kind="headerNoPadding"] svg,
-    [data-testid="stSidebar"] button[kind="headerNoPadding"] svg path {{
-        color:#17263B !important;
-        fill:#17263B !important;
-        stroke:#17263B !important;
-    }}
-
-    /* Exact Streamlit radio indicator element identified in browser DevTools. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-selected="true"] .st-emotion-cache-h10th0 {{
-        background:#31D6E8 !important;
-        background-color:#31D6E8 !important;
-        border:1px solid #31D6E8 !important;
-        box-shadow:inset 0 0 0 3px #FFFFFF !important;
     }}
 
     /* Robust fallback for Streamlit/BaseWeb radio DOM variants.
@@ -250,7 +206,7 @@ st.markdown(
         background:#65DDF2 !important;
         background-color:#65DDF2 !important;
         border:2px solid #65DDF2 !important;
-        box-shadow:inset 0 0 0 3px #FFFFFF !important;
+        box-shadow:inset 0 0 0 3px #0D1729 !important;
     }}
     [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child > div,
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child > div {{
@@ -295,66 +251,59 @@ st.markdown(
     div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
         background-color:#14243B !important;border-color:{BORDER} !important;border-radius:10px !important;
     }}
-    [data-testid="stSidebar"] [data-testid="stFileUploader"] section {{
-        background:#F3F6FA !important;border:1px dashed #AFC2D8 !important;border-radius:12px;
-    }}
-    [data-testid="stSidebar"] [data-testid="stFileUploader"] button {{
-        background:#FFFFFF !important;color:#17263B !important;border:1px solid #CBD5E1 !important;
-    }}
     [data-testid="stFileUploader"] section {{
         background:rgba(20,36,59,.78);border:1px dashed rgba(79,140,255,.55);border-radius:12px;
     }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
 
-    /* Force BaseWeb multiselect chips (including their nested styled wrapper) to cyan. */
+    /* Final high-specificity override: selected multiselect chips are white. */
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"],
     [data-testid="stMultiSelect"] [data-baseweb="tag"],
-    [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
-    [data-testid="stMultiSelect"] [data-baseweb="tag"] > div,
     div[data-baseweb="tag"] {{
-        background:#31D6E8 !important;
-        background-color:#31D6E8 !important;
-        border:1px solid #20BFD3 !important;
+        background:#FFFFFF !important;
+        background-color:#FFFFFF !important;
+        border:1px solid #D5DFEA !important;
         border-radius:9px !important;
-        color:#FFFFFF !important;
-        box-shadow:0 1px 4px rgba(0,0,0,.10) !important;
+        color:#17263B !important;
+        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
     }}
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
     [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
     div[data-baseweb="tag"] * {{
-        background-color:transparent !important;
-        color:#FFFFFF !important;
-        fill:#FFFFFF !important;
-        stroke:#FFFFFF !important;
+        color:#17263B !important;
+        fill:#42566F !important;
     }}
     [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
     div[data-baseweb="tag"] svg {{
-        color:#10243B !important;
-        fill:#10243B !important;
+        color:#42566F !important;
+        fill:#42566F !important;
     }}
     [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
     div[data-baseweb="tag"]:hover {{
-        background:#69E4F0 !important;
-        background-color:#69E4F0 !important;
-        border-color:#31D6E8 !important;
+        background:#F1F5F9 !important;
+        background-color:#F1F5F9 !important;
+        border-color:#AABACC !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
     [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
-        background:#F3F6FA !important;
-        background-color:#F3F6FA !important;
-        border:1px solid #D7E0EA !important;
+        background:#14243B !important;
+        background-color:#14243B !important;
+        border:1px solid rgba(148,163,184,.28) !important;
         border-radius:11px !important;
-        color:#17263B !important;
+        color:#E8EEF8 !important;
         box-shadow:none !important;
     }}
     [data-testid="stMultiSelect"] input,
     [data-testid="stMultiSelect"] [role="combobox"] {{
-        color:#17263B !important;
+        color:#E8EEF8 !important;
         caret-color:#31D6E8 !important;
     }}
     [data-testid="stMultiSelect"] svg {{
-        color:#52657B !important;
-        fill:#52657B !important;
+        color:#B9D2EA !important;
+        fill:#B9D2EA !important;
     }}
     footer {{ visibility:hidden; }}
     </style>
