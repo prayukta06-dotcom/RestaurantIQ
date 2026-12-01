@@ -98,28 +98,64 @@ st.markdown(
     }}
     [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
 
-    /* White selected chips for clear, neutral filter styling. */
+    /* Sidebar collapse arrow: crisp white on the navy sidebar. */
+    [data-testid="stSidebarCollapseButton"] button,
+    [data-testid="stSidebarCollapseButton"] span {{
+        color: #F7FBFF !important;
+    }}
+    [data-testid="stSidebarCollapseButton"] svg {{
+        fill: #F7FBFF !important;
+        color: #F7FBFF !important;
+    }}
+
+    /* Multiselect outer boxes: deep navy with a fine blue border. */
+    [data-testid="stMultiSelect"] [data-baseweb="select"] > div {{
+        background: #0B1430 !important;
+        border: 1px solid #53658F !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        min-height: 46px;
+    }}
+    /* Selected values: individual muted-blue chips inside the dark box. */
     [data-testid="stMultiSelect"] [data-baseweb="tag"] {{
-        background:#FFFFFF !important;
-        background-color:#FFFFFF !important;
-        border:1px solid #D5DFEA !important;
-        border-radius:8px !important;
-        color:#17263B !important;
-        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
+        background: #24365F !important;
+        border: 1px solid #304875 !important;
+        border-radius: 8px !important;
+        color: #F1F5FF !important;
+        box-shadow: none !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] span {{
-        color:#17263B !important;
-        font-weight:600 !important;
+        color: #F1F5FF !important;
+        font-weight: 500 !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {{
-        fill:#42566F !important;
-        color:#42566F !important;
+        fill: #C5D9F2 !important;
+        color: #C5D9F2 !important;
     }}
     [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {{
-        background:#F1F5F9 !important;
-        background-color:#F1F5F9 !important;
-        border-color:#AABACC !important;
-        box-shadow:0 1px 5px rgba(0,0,0,.14) !important;
+        background: #2B416F !important;
+        border-color: #6681B5 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="select"] svg {{
+        color: #C5D9F2 !important;
+        fill: #C5D9F2 !important;
+    }}
+
+    /* Date range field: muted periwinkle fill and a clear light border. */
+    [data-testid="stDateInput"] [data-baseweb="input"] > div {{
+        background: #5C70A3 !important;
+        border: 1px solid #E8EEF8 !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+    }}
+    [data-testid="stDateInput"] input {{
+        background: transparent !important;
+        color: #263650 !important;
+        -webkit-text-fill-color: #263650 !important;
+    }}
+    [data-testid="stDateInput"] svg {{
+        color: #263650 !important;
+        fill: #263650 !important;
     }}
     @media (max-width: 900px) {{
         [data-testid="stMetricValue"] div {{ font-size: 1rem !important; }}
@@ -166,145 +202,23 @@ st.markdown(
     }}
     .insight-label {{ color:{MUTED};font-size:.73rem;text-transform:uppercase;letter-spacing:.10em;font-weight:700; }}
     .insight-value {{ color:{TEXT};font:750 1.1rem 'Manrope',sans-serif;margin-top:5px; }}
-    .small-muted {{ color:#B8C8DD;font-size:.80rem; }}
-
-    /* Improve contrast for sidebar navigation and all supporting labels. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] label,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label p,
-    [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {{
-        color:#EAF2FF !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
-        font-weight:600 !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] [aria-checked="true"] {{
-        color:#FFFFFF !important;
-    }}
-    /* Change the selected sidebar navigation radio from Streamlit red to cyan-blue. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {{
-        border-color:#65DDF2 !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child {{
-        border-color:#65DDF2 !important;
-        background-color:#65DDF2 !important;
-        box-shadow:inset 0 0 0 3px #0D1729 !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child > div,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label[data-baseweb="radio"][aria-checked="true"] > div:first-child > div {{
-        background-color:#65DDF2 !important;
-    }}
-
-    /* Robust fallback for Streamlit/BaseWeb radio DOM variants.
-       The selected radio is identified by its checked input, not its label. */
-    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {{
-        accent-color:#65DDF2 !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child {{
-        background:#65DDF2 !important;
-        background-color:#65DDF2 !important;
-        border:2px solid #65DDF2 !important;
-        box-shadow:inset 0 0 0 3px #0D1729 !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"]:has(input[type="radio"]:checked) > div:first-child > div,
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input[type="radio"]:checked) > div:first-child > div {{
-        background:#65DDF2 !important;
-        background-color:#65DDF2 !important;
-    }}
-    [data-testid="stSidebar"] .small-muted {{
-        color:#B9CBE2 !important;
-        font-weight:700;
-        letter-spacing:.06em;
-    }}
-
-    /* Make the small uploader limit/help text readable instead of dim brown. */
-    [data-testid="stFileUploader"] small,
-    [data-testid="stFileUploader"] span,
-    [data-testid="stFileUploader"] p,
-    [data-testid="stFileUploaderDropzoneInstructions"],
-    [data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {{
-        color:#C6D5E9 !important;
-        opacity:1 !important;
-    }}
-    [data-testid="stFileUploader"] button {{
-        color:#17304D !important;
-        font-weight:700 !important;
-    }}
-    [data-testid="stCaptionContainer"],
-    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
-        color:#B8C8DD !important;
-    }}
-    .eyebrow {{
-        color:#65E8F3 !important;
-        font-size:.76rem;
-        font-weight:800;
-        letter-spacing:.16em;
-        text-shadow:0 0 12px rgba(49,214,232,.18);
-    }}
+    .small-muted {{ color:{MUTED};font-size:.78rem; }}
     div.stButton > button {{
         border-radius:10px;border:1px solid rgba(79,140,255,.35);
         background:rgba(79,140,255,.12);color:{TEXT};font-weight:600;
     }}
     div.stButton > button:hover {{ border-color:{CYAN};color:white;background:rgba(49,214,232,.12); }}
-    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
+    /* Keep general select/input styling separate from the sidebar filters above. */
+    div[data-baseweb="select"] > div {{
+        border-radius:10px !important;
+    }}
+    div[data-baseweb="input"] > div {{
         background-color:#14243B !important;border-color:{BORDER} !important;border-radius:10px !important;
     }}
     [data-testid="stFileUploader"] section {{
-        background:rgba(20,36,59,.78);border:1px dashed rgba(79,140,255,.55);border-radius:12px;
+        background:rgba(20,36,59,.65);border:1px dashed rgba(79,140,255,.4);border-radius:12px;
     }}
     [data-testid="stAlert"] {{ border-radius:12px; }}
-
-    /* Final high-specificity override: selected multiselect chips are white. */
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"],
-    [data-testid="stMultiSelect"] [data-baseweb="tag"],
-    div[data-baseweb="tag"] {{
-        background:#FFFFFF !important;
-        background-color:#FFFFFF !important;
-        border:1px solid #D5DFEA !important;
-        border-radius:9px !important;
-        color:#17263B !important;
-        box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
-    [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
-    div[data-baseweb="tag"] * {{
-        color:#17263B !important;
-        fill:#42566F !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
-    [data-testid="stMultiSelect"] [data-baseweb="tag"] svg,
-    div[data-baseweb="tag"] svg {{
-        color:#42566F !important;
-        fill:#42566F !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
-    [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover,
-    div[data-baseweb="tag"]:hover {{
-        background:#F1F5F9 !important;
-        background-color:#F1F5F9 !important;
-        border-color:#AABACC !important;
-    }}
-    [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
-    [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {{
-        background:#14243B !important;
-        background-color:#14243B !important;
-        border:1px solid rgba(148,163,184,.28) !important;
-        border-radius:11px !important;
-        color:#E8EEF8 !important;
-        box-shadow:none !important;
-    }}
-    [data-testid="stMultiSelect"] input,
-    [data-testid="stMultiSelect"] [role="combobox"] {{
-        color:#E8EEF8 !important;
-        caret-color:#31D6E8 !important;
-    }}
-    [data-testid="stMultiSelect"] svg {{
-        color:#B9D2EA !important;
-        fill:#B9D2EA !important;
-    }}
     footer {{ visibility:hidden; }}
     </style>
     """,
