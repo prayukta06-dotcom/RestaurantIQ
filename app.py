@@ -15,8 +15,13 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-   div[data-testid="stMetric"] {
-    background-color: white !important;
+  div[data-testid="stMetricValue"] {
+    color: #111111 !important;
+    font-size: 1.5rem !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
     padding: 15px;
     border-radius: 12px;
     border: 1px solid #e5e7eb;
@@ -616,7 +621,7 @@ total_anomalies = (
 
 st.header("📊 Key Performance Indicators")
 
-col1, col2, col3, col4, col5 = st.columns([1.3, 1.3, 1, 1, 0.8])
+col1, col2, col3, col4, col5 = st.columns([1.3, 1.3, 1.4, 1.1, 0.9])
 
 with col1:
     st.metric(
