@@ -84,8 +84,44 @@ st.markdown(
         box-shadow: 0 12px 30px rgba(31,111,235,.16);
     }}
     [data-testid="stMetricLabel"] p {{ color: {MUTED} !important; font-size: .82rem !important; font-weight: 600 !important; }}
-    [data-testid="stMetricValue"] div {{ color: {TEXT} !important; font-family: 'Manrope',sans-serif; font-size: clamp(1.25rem,2vw,1.8rem) !important; font-weight: 800 !important; }}
+    /* Keep long financial figures fully visible inside the five KPI cards. */
+    [data-testid="stMetricValue"] {{ overflow: visible !important; }}
+    [data-testid="stMetricValue"] div {{
+        color: {TEXT} !important;
+        font-family: 'Manrope',sans-serif;
+        font-size: clamp(1.02rem,1.35vw,1.35rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -.035em;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }}
     [data-testid="stMetricDelta"] {{ font-size: .78rem; }}
+
+    /* Premium navy/cyan selected chips in the sidebar multiselect filters. */
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] {{
+        background: linear-gradient(135deg, #183B68 0%, #17465B 100%) !important;
+        border: 1px solid rgba(49,214,232,.34) !important;
+        border-radius: 8px !important;
+        color: #E8F7FF !important;
+        box-shadow: 0 2px 8px rgba(10,30,58,.22);
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] span {{
+        color: #E8F7FF !important;
+        font-weight: 600 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {{
+        fill: #8DEAF2 !important;
+        color: #8DEAF2 !important;
+    }}
+    [data-testid="stMultiSelect"] [data-baseweb="tag"]:hover {{
+        background: linear-gradient(135deg, #20518A 0%, #176174 100%) !important;
+        border-color: rgba(49,214,232,.72) !important;
+        box-shadow: 0 0 12px rgba(49,214,232,.15);
+    }}
+    @media (max-width: 900px) {{
+        [data-testid="stMetricValue"] div {{ font-size: 1rem !important; }}
+    }}
     div[data-testid="stPlotlyChart"] {{
         background: linear-gradient(145deg, rgba(17,30,51,.96), rgba(15,27,46,.96));
         border: 1px solid {BORDER};
