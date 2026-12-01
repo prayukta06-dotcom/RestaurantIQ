@@ -27,7 +27,16 @@ st.markdown(
     border: 1px solid #e5e7eb;
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
+/* Reduce excessive top spacing */
+.block-container {
+    padding-top: 1rem !important;
+    padding-bottom: 2rem !important;
+}
 
+/* Remove unnecessary top margin */
+h1 {
+    margin-top: 0 !important;
+}
 div[data-testid="stMetricLabel"] {
     color: #333333 !important;
     font-weight: 600;
